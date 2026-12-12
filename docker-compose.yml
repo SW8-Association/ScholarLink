@@ -1,0 +1,22 @@
+# Local dev services. Fixed ports (CLAUDE.md section 10): Postgres 5432.
+# Works with `docker compose` or `podman compose`; `just db` falls back to plain podman.
+services:
+  postgres:
+    image: docker.io/library/postgres:16
+    container_name: scholarlink-postgres
+    environment:
+      POSTGRES_USER: scholarlink
+      POSTGRES_PASSWORD: scholarlink
+      POSTGRES_DB: scholarlink
+    ports:
+      - "5432:5432"
+    volumes:
+      - scholarlink-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scholarlink -d scholarlink"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  scholarlink-pg:

@@ -1,0 +1,21 @@
+[package]
+name = "app"
+description = "ScholarLink UI: one Dioxus codebase for web and mobile."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+domain.workspace = true
+shared.workspace = true
+dioxus.workspace = true
+
+[features]
+default = ["web"]
+web = ["dioxus/web"]
+mobile = ["dioxus/mobile"]
+
+[lints]
+workspace = true

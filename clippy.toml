@@ -1,0 +1,2 @@
+# Product and government system names that are proper nouns, not code.
+doc-valid-idents = ["ScholarLink", "CamDX", "CamDigiKey", "IDPoor", "BacII", "MoEYS", "OpenAPI", "PostgreSQL", "WebAssembly", ".."]

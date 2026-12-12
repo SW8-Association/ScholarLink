@@ -1,0 +1,58 @@
+# Decisions
+
+Append only. Prefix each entry with `[core]` or `[web]`. A new dependency needs a one-line reason here.
+
+## [core] 2026-12-12: Phase 0 toolchain
+
+- **Rust 1.100.1 stable**, installed with rustup (minimal profile, plus rustfmt, clippy and `wasm32-unknown-unknown`). Workspace uses **edition 2024** (the brief says 2021+) and resolver 3.
+- **Dioxus CLI 0.7.12** (`dx`), installed with `cargo install dioxus-cli --locked`. Library: `dioxus = "0.7"` with the `router` feature. 0.8 is still alpha, so we stay on 0.7.
+  - Web dev server: `dx serve --web --port 8080` (run in `crates/app`).
+  - Android: `dx serve --android` / `dx bundle --android`. iOS: `--ios` (needs a Mac). `--platform <web|ios|android|…>` is the long form.
+  - The app crate has features `web` (default) and `mobile`. Mobile builds pass `--no-default-features --features mobile`.
+- **just 1.59.0** as the task runner.
+- **Postgres via docker compose or podman.** This laptop has podman 6 without a compose provider, so `just db` falls back to `podman run` with the same image, volume and port.
+- The UI assets live at `crates/app/assets/` (the brief's `app/assets/` means the app crate).
+
+## [core] 2026-12-12: Workspace lints
+
+- `clippy::pedantic` at warn, which makes it an error under the `-D warnings` gate. `module_name_repetitions`, `must_use_candidate` and `missing_errors_doc` are allowed (noise for a hackathon). `unwrap_used` and `expect_used` warn, enforcing "no unwrap/expect outside tests and main setup".
+- `clippy.toml` whitelists product names (CamDX, CamDigiKey, IDPoor, BacII, MoEYS) for `doc_markdown`.
+- `[workspace.lints.cargo] unused_workspace_dependencies = "allow"`: the shared dependency versions are declared once up front, ahead of the phase that first uses each.
+
+## [core] 2026-12-12: Dependencies declared at workspace level
+
+All reasons are one line, as required:
+- `serde`, `serde_json`: DTOs and the JSON wire format shared by api and app.
+- `uuid`: typed ids. Workspace-wide it only has `serde`; server crates add `v7` (time-ordered ids), so the wasm builds don't need getrandom.
+- `time`: dates and timestamps (chosen over `chrono`; works on wasm32 with serde). `serde-human-readable` makes `Date` serialize as `2026-12-12`; timestamps use RFC 3339.
+- `thiserror` / `anyhow`: typed errors in libraries / error plumbing in binaries.
+- `tracing`, `tracing-subscriber`: structured logs without PII.
+- `tokio`, `axum`, `tower`, `tower-http`: the api and mock-camdx servers (CORS, trace, compression, request id).
+- `sqlx` (Postgres, runtime queries): database access and migrations.
+- `jsonwebtoken`: session tokens and the simulated CamDigiKey `id_token`.
+- `argon2`: committee password hashes.
+- `async-trait`: object-safe async port traits (`DataExchange`, `IdentityProvider`, `Repo`).
+- `futures`: joining concurrent CamDX fetches and SSE streams.
+- `reqwest` (rustls): HTTP client for CamDX and CamDigiKey, native and wasm.
+- `dioxus` (router): the UI for web and mobile.
+- `proptest`: property tests for the state machine and rules.
+
+Version numbers for server crates are checked when each is first compiled (Phases 2 and 3). Bump them there if a newer major works.
+
+## [core] 2026-12-12: Official CamDX Hackathon sandbox exists; add it as a third CamDX adapter
+
+The organisers run a **CamDX Hackathon Sandbox API** at `https://sbh-api.tsc.gov.kh` (OpenAPI 3.1, v0.4.0, a synthetic dataset frozen 2026-12-02; it does not connect to live CamDX). The spec is saved at `docs/reference/camdx-sandbox-openapi.json`. Our token works (checked with three read-only GETs).
+
+How it differs from our X-Road-style mock:
+- Auth: `Authorization: Bearer camdx_<32 chars>`. There are no `X-Road-Client` or `X-Road-Id` headers.
+- Paths: `/{agency}/open-api/v1/{resource}`, GET only. The list envelope is `{items,total,limit,offset}`; errors are `{code,message,correlation_id}`.
+- IDPoor: `GET /mop/open-api/v1/coverages?programme_code=IDPOOR&household_id=…` (or `/moi/open-api/v1/people/{id}/coverages`, or `/households/{id}/coverages`). The status is `ELIGIBLE | NOT_ELIGIBLE | UNKNOWN | PENDING | EXPIRED` with `valid_until`. **There is no Level 1/2 field.**
+- BacII and enrollment: one resource, `GET /moeys/open-api/v1/education-records?person_id=…` (or `/moi/open-api/v1/people/{id}/education-records`). `record_type` is `BACII | ENROLLMENT`; `result` is `PASS | FAIL | ENROLLED | NOT_ENROLLED | UNKNOWN`; `grade` is optional; `academic_year` looks like `2025-2026`. There are no subject grades.
+- People (identity): `/moi/open-api/v1/people/{id}` has `full_name_kh`, names in both languages, `dob` and `gender`.
+
+Decision:
+- Keep **`mock-camdx` (X-Road style) as the default demo adapter**. It's under our control: personas, latency, failure injection for the Vichea "service unavailable" moment, and the X-Road message ids the brief wants on each Verified Record row.
+- Add a **`CamdxSandboxClient`** behind the same `DataExchange` trait (Phase 2, `crates/camdx`), selected with `CAMDX_MODE=sandbox`. It maps the sandbox shapes to `Lookup<T>` and uses the response `correlation_id` (or a generated id) as the message reference. Pitch line: "the same adapter already talks to the official CamDX sandbox".
+- **Domain impact (Phase 1):** `IdPoorRecord.level` is `Option<PovertyLevel>`, because the sandbox gives no level. `ExamResult.subjects` may be empty. Eligibility rules treat "IDPoor valid, level unknown" as a pass with a standard priority band.
+- **Secrets:** the token is only in the git-ignored `.env` (`CAMDX_SANDBOX_TOKEN`); `.env.example` has an empty placeholder. Never log it.
+- `https://data.mef.gov.kh/` (MEF open data portal) has no education or poverty data. At most it's useful for province, district and commune reference lists later. Not used for now.

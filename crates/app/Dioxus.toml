@@ -1,0 +1,15 @@
+[application]
+name = "scholarlink"
+default_platform = "web"
+asset_dir = "assets"
+
+[web.app]
+title = "ScholarLink"
+
+[web.watcher]
+reload_html = true
+watch_path = ["src", "assets"]
+
+[bundle]
+identifier = "kh.edu.setec.scholarlink"
+publisher = "Team Icon Sticc"

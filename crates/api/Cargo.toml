@@ -1,0 +1,17 @@
+[package]
+name = "api"
+description = "ScholarLink API server (Axum)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+domain.workspace = true
+shared.workspace = true
+camdx.workspace = true
+identity.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+/target/
+**/target/
+/crates/app/dist/
+.dx/
+*.swp
+.DS_Store
+
+# secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# e2e
+/e2e/node_modules/
+/e2e/test-results/
+/e2e/playwright-report/
+
+# impeccable runtime (config files are committed)
+.impeccable/config.local.json
