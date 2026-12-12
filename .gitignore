@@ -17,3 +17,5 @@
 
 # impeccable runtime (config files are committed)
 .impeccable/config.local.json
+.impeccable/review/
+.impeccable/hook.cache.json

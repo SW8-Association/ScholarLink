@@ -76,7 +76,7 @@ codegen-units = 1
 inherits = "release"
 opt-level = "z"
 panic = "abort"
-strip = true
+# No `strip`: it removes the custom sections wasm-bindgen reads. wasm-opt shrinks the binary instead.
 
 [workspace.lints.cargo]
 # Deps are declared once here ahead of the phase that first uses them.

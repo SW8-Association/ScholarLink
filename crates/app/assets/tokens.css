@@ -1,0 +1,133 @@
+/*
+ * ScholarLink design tokens. Shared by the student and committee surfaces.
+ * Change by agreement only (see docs/TEAMMATE_WEB_PROMPT.md ownership map).
+ *
+ * Contrast (WCAG 2.2, checked): ink on paper 14.4:1 · ink-2 6.8:1 · ink-3 5.0:1 on paper,
+ * 4.6:1 on sunk · orange-text 5.0:1 on paper, 4.9:1 on its wash · ink on orange 5.9:1 ·
+ * green 5.9:1 · red 6.4:1 · slate 6.5:1 on paper · input border 3.3:1 on paper.
+ * White on orange FAILS: never put white text on --orange.
+ */
+:root {
+  color-scheme: light;
+
+  /* ---- Colour: brand ---- */
+  --ink: #13213f;            /* text, shell, focus ring */
+  --ink-2: #4a5470;          /* secondary text */
+  --ink-3: #5c6377;          /* tertiary text, captions */
+  --paper: #f5f3ee;          /* page ground */
+  --surface: #fffdf9;        /* working surfaces: rows, inputs, panels */
+  --surface-sunk: #ece8df;   /* second neutral layer: list pane, table header, skeletons */
+  --line: #ddd7cb;           /* hairlines and dividers */
+  --line-strong: #c4bcad;    /* row borders on hover, dashed placeholders */
+  --line-input: #8c8575;     /* form-control borders (3:1 on paper) */
+
+  /* Signal orange: the primary action and attention states only. */
+  --orange: #e8833a;         /* primary button fill (navy text on it) */
+  --orange-hover: #f0904a;
+  --orange-active: #dd7631;
+  --orange-text: #a84e0b;    /* orange text on light grounds */
+  --orange-wash: #fcefe3;    /* attention tint */
+  --orange-line: #eab48a;
+
+  /* ---- Colour: state (always paired with an icon and text) ---- */
+  --success-text: #1d6b43;
+  --success-wash: #e5f1e8;
+  --success-line: #a9d1b5;
+  --danger-text: #a1302a;
+  --danger-wash: #f9e6e3;
+  --danger-line: #e2aca6;
+  --info-text: #34588a;      /* retrying, in progress */
+  --info-wash: #e8eef6;
+  --info-line: #b4c6de;
+
+  /* ---- Colour: shell (navy header / committee rail) ---- */
+  --shell: var(--ink);
+  --shell-text: #f5f3ee;
+  --shell-text-2: #b9c1d4;
+  --shell-line: #2a3756;
+  --shell-hover: #1d2c4f;
+
+  --focus-ring: var(--ink);
+  --focus-ring-on-shell: var(--orange);
+  --selection: #f6d3b5;
+  --select-wash: #e6e9f0;    /* selected row: an ink tint, never orange */
+  --row-hover: #fbf8f2;      /* table/queue row hover */
+  --surface-raised: #ffffff; /* secondary button hover */
+  --toast-success: #8fd3a8;  /* icon tints on the navy toast */
+  --toast-danger: #f2a59e;
+
+  /* ---- Type ---- */
+  --font-ui: "Kantumruy Pro", "Noto Sans Khmer", "Khmer OS System", system-ui, sans-serif;
+  --font-data: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Fixed rem scale, ratio ~1.2 (Operate surfaces don't use fluid type). */
+  --text-xs: 0.8125rem;   /* 13px: provenance, captions */
+  --text-sm: 0.875rem;    /* 14px: dense table, meta */
+  --text-md: 1rem;        /* 16px: body, controls */
+  --text-lg: 1.125rem;    /* 18px: record values, card titles */
+  --text-xl: 1.3125rem;   /* 21px: section titles */
+  --text-2xl: 1.625rem;   /* 26px: screen titles (mobile) */
+  --text-3xl: 2rem;       /* 32px: screen titles (desktop) */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Khmer needs >= 1.6 so stacked coeng and vowel signs never clip. */
+  --lh-km: 1.7;
+  --lh-km-tight: 1.6;
+  --lh-latin: 1.5;
+  --lh-latin-tight: 1.25;
+
+  /* ---- Space (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---- Size ---- */
+  --touch: 48px;          /* student touch target */
+  --control-compact: 36px;/* committee dense controls (pointer) */
+  --measure: 65ch;
+  --student-max: 30rem;   /* student column on wide screens */
+
+  /* ---- Radius (modest; no giant rounding) ---- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* ---- Elevation (minimal: toasts and sticky bars only) ---- */
+  --shadow-sticky: 0 -1px 0 var(--line), 0 -8px 20px -12px rgb(19 33 63 / 0.18);
+  --shadow-float: 0 10px 28px -10px rgb(19 33 63 / 0.32), 0 2px 6px -2px rgb(19 33 63 / 0.12);
+
+  /* ---- Motion ---- */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --dur-arrive: 420ms;    /* a record resolving */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---- Layers ---- */
+  --z-sticky: 10;
+  --z-header: 20;
+  --z-toast: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-arrive: 0ms;
+  }
+}
