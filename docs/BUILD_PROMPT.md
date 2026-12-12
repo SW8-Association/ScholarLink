@@ -7,18 +7,18 @@ A ready-to-paste prompt pack for building ScholarLink with Claude Code in this r
 1. Open Claude Code at the repo root.
 2. Paste the **Master prompt** (section A) **once**. In Phase 0 it gets saved as `CLAUDE.md`, so every later session and teammate inherits it.
 3. Run the **Phase prompts** (section B) **in order, one at a time**. Each phase ends green (fmt, clippy, tests) with a commit. Don't paste everything at once: small phases give better code and are easier to recover when something breaks.
-4. **Split across two laptops once Phase 1 is merged.** Phase 1 locks the shared contracts (domain types and the API shape). After that, Laptop 1 runs Phases 2, 4, 5 and 7 from this file, while Laptop 2 runs the Web Platform track in `TEAMMATE_WEB_PROMPT.md` (which replaces Phases 3 and 6).
+4. Follow the [web app plan and Rust handoff tracker](WEB_APP_PLAN.md) for the confirmed team split. Pair on the Phase 0 scaffold and Phase 1 contracts. The web laptop owns both browser flows and can build against agreed fixtures while the Rust laptop implements the API.
 
-**Two-laptop split** (the full collaboration protocol is in [`TEAMMATE_WEB_PROMPT.md`](TEAMMATE_WEB_PROMPT.md)):
+**Two-laptop split:**
 
-| When | Laptop 1: Core and Mobile track (this file) | Laptop 2: Web Platform track (`TEAMMATE_WEB_PROMPT.md`) |
+| When | Rust laptop | Web laptop |
 |---|---|---|
-| Sat morning | **Together:** Phase 0 Scaffold · Phase 1 Domain and contracts | **Together** (pair on the same branch, then freeze the contracts) |
-| Sat midday | Phase 2 CamDX and CamDigiKey simulation | W1 Platform baseline · W2 Reliable API (replaces Phase 3) |
-| Sat afternoon | Phase 4 Design system (Impeccable) | W3 Scale-out and data |
-| Sat evening | Phase 5 Student app | W4 Web security · **integration check together** |
-| Sun morning | Phase 7 (mobile part) | W5 Committee web app (replaces Phase 6) and web delivery |
-| Sun midday | Polish and hardening on student screens | W6 Deploy, observability, chaos demo |
+| Sat morning | **Together:** Phase 0 scaffold · Phase 1 domain and API contracts | **Together:** lock the agreed API seam and prepare fixtures |
+| Sat midday | Phase 2 adapters · API platform baseline and auth | Shared UI · student flow against fixtures |
+| Sat afternoon | Local API, verification worker, reviewer routes, and SSE | Committee flow · browser API wiring · Playwright |
+| Sat evening target | **Together:** verify Sophea’s end-to-end path, Dara’s flag, and the access log on one replica | **Together:** gate the demo on real API and browser evidence |
+| Sun morning | Server hardening and optional native or scale-out work | Browser accessibility, responsive fixes, and demo rehearsal |
+| Sun midday | Feature freeze; deploy the verified build if ready | Deliver the verified browser build and rehearse the local fallback |
 | Sun, the last 2 hours | **Freeze code.** Rehearse the demo and record a backup video | Same |
 
 Other teammates: one owns the pitch and the demo script all weekend; others join a track as reviewers and testers.
@@ -69,7 +69,7 @@ You are the lead engineer and design director for **ScholarLink**, a hackathon p
 |---|---|---|
 | Language | Rust (stable, edition 2021+) for everything | One language, shared types, memory safety for citizen data |
 | UI (web + Android + iOS) | **Dioxus** (latest stable, 0.7+), one RSX codebase, `dioxus-router` | One codebase targets web (WASM) and mobile (Android/iOS webview) |
-| Styling | Plain CSS with design tokens in CSS custom properties (`app/assets/tokens.css`, `app/assets/main.css`). **No Tailwind, no component kit.** | Full control over craft; Impeccable can audit it |
+| Styling | Plain CSS with design tokens in CSS custom properties (`crates/app/assets/tokens.css`, `crates/app/assets/main.css`). **No Tailwind, no component kit.** | Full control over craft; Impeccable can audit it |
 | API server | **Axum** + Tokio + `tower-http` (CORS, trace, compression) | Mature, fast, simple |
 | Realtime | Server-Sent Events from Axum | Simpler than WebSockets; enough for status pushes |
 | DB | **Postgres 16** via `docker compose` (dev and deploy), `sqlx` with runtime queries (`query_as::<_, T>`, no compile-time macros), migrations in `migrations/`. If Docker won't run on a laptop, point `DATABASE_URL` at a free hosted Postgres. | One database from laptop to production; `LISTEN/NOTIFY` and `SKIP LOCKED` give us realtime fan-out and a job queue without Redis |
@@ -169,7 +169,7 @@ pub fn evaluate(program: &ScholarshipProgram, ev: &Evidence, today: Date) -> Eva
 | Persona | IDPoor | BacII | Enrollment | Expected result |
 |---|---|---|---|---|
 | **Sophea** (Preah Vihear) | Level 1, valid | B | Active, Year 1 | All checks pass, high priority. **The hero of the demo.** |
-| **Dara** (Phnom Penh) | Not found, but he self-declared a low-income household | A | Active | Flag: *self-declared low income, not in IDPoor*. The "caught the leak" moment. |
+| **Dara** (Phnom Penh) | Not found, but he self-declared a low-income household | A | Active | Flag: *self-declared low income, not in IDPoor*. A reviewer follows up. |
 | **Bopha** (Kampot) | Level 2, **expired** | C | Active | Flag: *IDPoor expired, renewal guidance* |
 | **Vichea** (Ratanakiri) | IDPoor service **times out** | B | Active | Shows "service unavailable, retrying" gracefully, then recovers |
 | **Sokha** (Siem Reap) | Level 1 | B | **Deferred** | Flag: *enrollment not active* |
@@ -177,12 +177,20 @@ pub fn evaluate(program: &ScholarshipProgram, ev: &Evidence, today: Date) -> Eva
 
 ### 6. API (REST + JSON, versioned `/api/v1`)
 
-Auth: `POST /auth/camdigikey/start` → `{authorize_url, state}` · `GET /auth/camdigikey/callback` → session · `POST /auth/committee/login` · `GET /me`
-Student: `GET /programs` · `POST /applications` · `PATCH /applications/{id}` · `POST /applications/{id}/consent` · `POST /applications/{id}/verify` (triggers CamDX fetches; results stream over SSE) · `POST /applications/{id}/submit` · `GET /applications/{id}` · `GET /applications/{id}/timeline` · `GET /me/access-log` · `POST /consents/{id}/revoke`
-Committee: `GET /review/applications?program=&status=&flag=&q=&sort=` · `GET /review/applications/{id}` (logs the access) · `POST /review/applications/{id}/decision {outcome, reason}` · `POST /review/applications/{id}/reverify`
-Realtime: `GET /events` (SSE, scoped to the caller: a student only gets their own applications, a reviewer gets their queue)
-Ops: `GET /healthz` (liveness) · `GET /readyz` (DB + CamDX reachability)
-Rules: typed error body `{code, message_key, details}`; role-based authorization in middleware (student / reviewer / chair); rate limiting on auth routes; CORS allowlist; no PII in logs (log ids, not names or national IDs).
+- Auth: `POST /auth/camdigikey/start` → `{authorize_url, state}` · `GET /auth/camdigikey/callback` → session · `POST /auth/committee/login` · `GET /me` · `POST /auth/refresh` and `POST /auth/logout` (W4)
+- Student: `GET /programs` · `POST /applications` · `PATCH /applications/{id}` · `POST /applications/{id}/consent` · `POST /applications/{id}/verify` (triggers CamDX fetches; results stream over SSE) · `POST /applications/{id}/submit` · `GET /applications/{id}` · `GET /applications/{id}/timeline` · `GET /me/access-log` · `POST /consents/{id}/revoke`
+- Committee: `GET /review/applications?program=&status=&flag=&q=&sort=&cursor=&limit=` → `{items, next_cursor}` · `GET /review/applications/{id}` (logs the access and includes `version`) · `POST /review/applications/{id}/decision {outcome, reason, expected_version}` · `POST /review/applications/{id}/reverify`
+- Realtime: `GET /events` (SSE, scoped to the caller: a student only gets their own applications, reviewers and chairs get changes for programs they can review)
+- Ops: `GET /ops/status` (W5, chair only, ministry and queue status); unversioned `GET /healthz` (liveness), `GET /readyz` (API initialization and DB availability), and internal `GET /metrics` (W5)
+- Rules: typed error body `{code, message_key, details}`; role and resource authorization (student / reviewer / chair); rate limiting on auth routes; CORS allowlist in development; no PII in operational logs (log internal IDs only).
+
+**Phase 1 handoff contract:**
+
+- **Verification and submission.** Before submit, the application remains `Draft` while its record states resolve independently. With valid consent, submit can succeed while a required lookup is pending or `Unavailable`. It records the submission and moves the application to `Verifying`, outside the actionable reviewer queue. When all required lookups are definitive, it moves to `UnderReview`. If they were already definitive at submit, record the submission and advance to `UnderReview` immediately. `NotFound` is definitive and can trigger a flag for human review; a timeout is `Unavailable` and retries automatically. If consent expires or is revoked, stop further lookups under that consent and show that consent is needed; do not reject the application automatically.
+- **Write retries.** Require `Idempotency-Key` on consent grant, submit, and decision. Scope it to the authenticated actor, operation, and target. A matching request replays its committed success for 24 hours; different input with the same key returns a typed `409`. The client uses a fresh key for a new user action and keeps its original key across retries. `verify` and `reverify` coalesce duplicate active verification work.
+- **Reviewer concurrency and paging.** A decision updates only the supplied `expected_version`; a stale version returns a typed `409` distinct from a reused idempotency key. The client refreshes the detail, retains the draft reason, and asks the reviewer to reconsider before sending another decision. The queue cursor is opaque and tied to the current filters and sort; stable ordering includes an application ID tie-breaker.
+- **Live updates and recovery.** Events carry scoped change hints, and authorized GET responses are the source of truth. Open the subscription before refreshing relevant snapshots, refresh again on reconnect, and reconcile hints that arrive during the refresh. If the server detects a missed-notification gap, it closes the affected streams so clients reconnect and resync. Clients do not depend on event replay for correctness.
+- **Sessions and errors.** Write the browser and native CamDigiKey callback handoff, login, refresh, and logout shapes in `docs/API.md` before freezing the contract. The browser uses cookies, with an exact allowed `Origin` check on authenticated writes and browser session POSTs; validate the login `state` on the redirect callback. Native API calls use bearer tokens. Freeze the typed codes and Khmer/English message keys for consent required, session expired, idempotency-key reuse, and stale versions.
 
 ### 7. Design direction (Impeccable)
 
@@ -226,9 +234,9 @@ Khmer (default) and English. Use typed message keys (an `enum MsgKey` in `domain
 - Keep the golden demo path working at all times. Never leave `main` broken.
 - Don't add a dependency without a one-line reason in `docs/DECISIONS.md`.
 - If a toolchain issue (Android SDK, NDK, signing) blocks you for more than 45 minutes, record it, fall back (web demo on a phone browser), and continue.
-- One command runs everything locally: `just dev` (or `make dev`) starts Postgres, mock-camdx, api and app together, after `just seed`.
+- `just dev` starts Postgres, mock-camdx, API, and app. Once the stack is ready, use `just seed` to reset local demo data.
 - Fixed local ports on every laptop: api `3000`, mock-camdx `3001`, web app `8080`, Postgres `5432`.
-- Two laptops work in parallel. Follow the ownership map and git workflow in `docs/TEAMMATE_WEB_PROMPT.md`. Never edit a file another track owns without asking first.
+- Two laptops work in parallel. Follow the ownership map and handoff tracker in `docs/WEB_APP_PLAN.md` and the Git workflow in `docs/TEAMMATE_WEB_PROMPT.md`. Never edit a file another track owns without asking first.
 
 ---
 
@@ -240,9 +248,9 @@ Paste them one at a time, after the Master prompt.
 ```
 Phase 0. Save the Master prompt verbatim as CLAUDE.md at the repo root. Then:
 1. Create the Cargo workspace and the crates exactly as in "Workspace layout", with workspace-level deps and lints (clippy pedantic as warn, unsafe_code forbid).
-2. Add docker-compose.yml with postgres:16 (port 5432) and a justfile with: db, dev, seed, test, lint, web, android, e2e. Use the fixed ports from section 10.
+2. Add docker-compose.yml with postgres:16 (port 5432) and a justfile with: db, dev, seed, test, lint, web, android, e2e. Use the fixed ports from section 10. The Rust laptop owns these files after the split and coordinates changes to shared dev commands with the web laptop.
 3. Add .gitignore, .env.example, README.md (what it is, how to run in 3 commands), PROGRESS.md, docs/DECISIONS.md.
-4. Run /impeccable init to write PRODUCT.md from the Master prompt (users, jobs, brand, Operate mode, Khmer-first, pinned palette, banned patterns).
+4. Read PRODUCT.md for confirmed product context. Run /impeccable init only if it is missing. Use section 7 of the Master prompt for the pinned design constraints.
 5. Make every crate compile with a hello-world. Check the Dioxus CLI version (`dx --version`) and record which `dx serve` / `dx bundle` platform flags it uses in docs/DECISIONS.md.
 Run the gates and commit.
 ```
@@ -251,18 +259,20 @@ Run the gates and commit.
 ```
 Phase 1. Implement crates/domain and crates/shared:
 - All types from the Domain model, the single transition() function with typed errors and emitted events, evaluate() with explainable Checks and Flags, and the typed MsgKey i18n with km/en tables.
-- The shared API DTOs for every endpoint in section 6, plus the SSE event enum.
+- The shared API DTOs for every endpoint in section 6, plus the SSE event enum. Work through the Phase 1 handoff contract together, including the submit-during-outage transitions, idempotency, decision versions, cursors, live recovery, and browser and native sessions.
 - Tests: every legal and illegal transition (use proptest for random command sequences: the state never becomes invalid), every rule, and one test per seeded persona asserting the expected evaluation result.
-- Write docs/API.md from the DTOs.
+- Write docs/API.md from the DTOs. The Rust laptop publishes the API examples and seeds; the web laptop confirms the browser contract and builds matching fixtures. Pair on any app setup that affects both browser and native builds.
 Both crates must build for wasm32-unknown-unknown too. Run the gates and commit. These contracts are now frozen; any later change needs a note in DECISIONS.md.
 ```
 
 ### Phase 2: simulated CamDX and CamDigiKey
 ```
-Phase 2. Implement crates/mock-camdx per section 5 (X-Road-style paths and headers, latency, failure injection, a fake CamDigiKey authorize page with persona picker, a signed id_token). Load seed/personas.json (create it with the 5 personas + 2 committee users). Implement crates/camdx (the DataExchange trait taking &ConsentId, plus an XRoadRestClient that maps HTTP results to Lookup<T>, including timeouts → Unavailable) and crates/identity (the IdentityProvider trait plus a CamDigiKey OIDC-like client). Make the fake authorize page clean and on-brand (navy/paper/orange, Kantumruy Pro); it will be seen in the demo. Add tests for each persona and each failure mode. Run the gates and commit.
+Phase 2. Implement crates/mock-camdx per section 5 (X-Road-style paths and headers, latency, failure injection, a fake CamDigiKey authorize page with persona picker, a signed id_token). Load seed/personas.json (create it with the 5 personas + 2 committee users). Implement crates/camdx (the DataExchange trait taking &ConsentId, plus an XRoadRestClient that makes one attempt per call and maps timeouts to Unavailable) and crates/identity (the IdentityProvider trait plus a CamDigiKey OIDC-like client). The web API owns retry scheduling and circuit breaking. Provide a deterministic timeout-then-recover fixture for Vichea and a local, per-service failure switch for the IDPoor rehearsal. Make the fake authorize page clean and on-brand (navy/paper/orange, Kantumruy Pro); it will be seen in the demo. Add tests for each persona and each failure mode. Run the gates and commit.
 ```
 
 ### Phase 3: API server
+For the two-laptop plan, the Rust laptop runs [W2 in the platform reference](TEAMMATE_WEB_PROMPT.md#w2-local-api-and-verification-replaces-build_prompt-phase-3) instead.
+
 ```
 Phase 3. Implement crates/api: config (mock vs real adapters by env), the sqlx Postgres repo and migrations, auth (session JWT, roles, committee login with argon2), every route in section 6, consent enforcement before any CamDX call, data_access_log writes, the append-only event store, an SSE hub scoped per user, verification with concurrent fetches of the 3 records where each result is pushed over SSE as it arrives, and retry with backoff for Unavailable. Add integration tests driving the full Sophea and Dara flows against in-process mock-camdx. Run the gates and commit.
 ```
@@ -270,21 +280,23 @@ Phase 3. Implement crates/api: config (mock vs real adapters by env), the sqlx P
 ### Phase 4: design system (Impeccable)
 ```
 Phase 4. /impeccable shape the ScholarLink design system for both surfaces (Operate mode), honouring the pinned brand and the banned list in CLAUDE.md. Produce:
-- app/assets/tokens.css: colour (with AA-checked pairs), type scale (Khmer-aware line-heights), spacing, radius, elevation (minimal), motion durations and easing, z-index.
-- app/assets/main.css: base, layout primitives, and the components: Button, Field, Select, Chip/Flag, StatusBadge, VerifiedRecordRow (all 4 states), Timeline, Stepper, Skeleton, Toast, EmptyState, ErrorState, Table (dense), SplitView, DecisionBar, LanguageSwitch.
-- Matching Dioxus components in app/src/components/.
+- crates/app/assets/tokens.css: colour (with AA-checked pairs), type scale (Khmer-aware line-heights), spacing, radius, elevation (minimal), motion durations and easing, z-index.
+- crates/app/assets/main.css: base, layout primitives, and the components: Button, Field, Select, Chip/Flag, StatusBadge, VerifiedRecordRow (all 4 states), Timeline, Stepper, Skeleton, Toast, EmptyState, ErrorState, LanguageSwitch.
+- Matching Dioxus components in crates/app/src/components/. The web laptop builds Table, SplitView, DecisionBar, and Filters under crates/app/src/components/committee/ with committee-specific styles.
 - A /styleguide route that renders every component in every state in km and en.
 Take screenshots of /styleguide at 390 and 1440, run /impeccable critique on it, fix what it finds, then run /impeccable document to write DESIGN.md. Commit.
 ```
 
 ### Phase 5: student app
 ```
-Phase 5. Build the student flow in crates/app using only the design-system components:
+Phase 5. The web laptop builds the student browser flow in crates/app using the design-system components and shared typed API client:
 Welcome (language choice, "Sign in with CamDigiKey") → CamDigiKey redirect and return → Scholarship list → Scholarship detail (who it's for, deadline, what records we'll check) → Consent (per record: ministry, purpose, expiry; plain language) → Verifying (the 3 VerifiedRecordRows resolve live over SSE; ARIA live region) → Review and submit → Status (timeline, live updates) → Who viewed my data (access log) → Settings (language, revoke consent).
-Mobile-first at 360–430 px; it must also look intentional at 1440. Handle loading, empty, error, offline and long-Khmer states on every screen. After each screen take screenshots at 390 and 1440 and fix issues before the next one. Then run /impeccable audit and /impeccable clarify (UX copy in both languages). Run the gates and commit.
+Let the student submit while a record is still retrying, per the Phase 1 contract. Mobile-first at 360–430 px; it must also look intentional at 1440. Handle loading, empty, error, offline and long-Khmer states on every screen. After each screen take screenshots at 390 and 1440 and fix issues before the next one. Then run /impeccable audit and /impeccable clarify (UX copy in both languages). Run the gates and verify the local demo with the Rust laptop.
 ```
 
 ### Phase 6: committee app and live status
+For the two-laptop plan, the web laptop uses [W3 in the platform reference](TEAMMATE_WEB_PROMPT.md#w3-committee-web-app-and-full-local-demo-replaces-build_prompt-phase-6) alongside the current web app plan.
+
 ```
 Phase 6. Build the committee surface (desktop-first, still usable on a tablet): Login → Queue (dense sortable table: name, programme, priority, flag chips, status, submitted; filters; search; j/k keyboard navigation) → Detail split view (flags summary at top; application on one side, evidence VerifiedRecordRows with source, time and X-Road id on the other; the eligibility checklist with explanations; the timeline) → DecisionBar (Approve / Waitlist / Reject / Request info; reason required; confirmation) → the decision pushes live to the student over SSE.
 Re-verify the button for Unavailable records. Make sure Dara's flag is unmissable but not alarmist. Screenshots at 1440 and 1024, then /impeccable critique and fix. Run the gates and commit.
@@ -293,12 +305,11 @@ Re-verify the button for Unavailable records. Make sure Dara's flag is unmissabl
 ### Phase 7: mobile build, hardening, polish and demo
 ```
 Phase 7.
-1. Mobile: build and run the app on Android (emulator or a USB phone) with the Dioxus CLI; point it at the API over the LAN (configurable base URL). Build iOS only if a Mac is available. If the Android toolchain blocks for more than 45 min, fall back to the web app on the phone browser (installable PWA manifest and icons) and note it.
+1. Mobile: build and run the app on Android (emulator or a USB phone) with the Dioxus CLI; point it at the API over the LAN (configurable base URL). Build iOS only if a Mac is available. If the Android toolchain blocks for more than 45 min, fall back to the web app on the phone browser without waiting for the web track’s PWA work, and note it.
 2. /impeccable harden: network failures, SSE reconnect, expired session, double submit, revoked consent, extremely long Khmer names, slow 3G (throttle and check).
-3. /impeccable polish on every screen, then /impeccable audit (accessibility, performance: WASM bundle size with wasm-opt and release profile opt-level="z", lto).
-4. Write e2e/golden-path.spec with Playwright (Sophea approved, Dara flagged) and make it pass.
-5. Write docs/DEMO.md: setup checklist, seeded logins, the exact 3-minute click path, and how to reset the data (`just seed`).
-6. Write docs/ARCHITECTURE.md with the diagram, the adapter swap to real CamDX/CamDigiKey, the security and privacy model, and the production path (Postgres, CamDX member registration, hosting).
+3. The web laptop runs /impeccable polish and audit on both browser experiences, measures browser delivery, and produces the release web build. The Rust laptop handles any native-only work.
+4. Rerun the Playwright paths (Sophea approved, Dara flagged) together after changes that affect browser sessions. The web laptop owns e2e specs; the Rust laptop owns the server stack and docs/ARCHITECTURE.md.
+5. Give the pitch and demo lead the browser and mobile setup, local seeded logins, and reset steps for docs/DEMO.md.
 Run the gates, update PROGRESS.md, and commit.
 ```
 
@@ -317,6 +328,6 @@ Stretch C. Duplicate detection (same CamDigiKey sub applying to mutually exclusi
 
 ## C. Cut list if you fall behind (cut in this order)
 
-1. iOS build → 2. Stretch features → 3. Native Android (use the phone browser and PWA) → 4. Request-info loop → 5. English translation completeness (keep Khmer and the key English screens).
+1. iOS build → 2. Stretch features → 3. Two-replica scale-out, load testing, and the chaos segment → 4. Public deployment (use the local stack) → 5. PWA and native Android (use the phone browser) → 6. English translation completeness (keep Khmer and the key English screens). A public demo still requires the W4 security gate.
 
 **Never cut:** records arriving live, Dara's flag, consent screen, "Who viewed my data", the decision with a reason updating the student live. Those five moments are the pitch.
