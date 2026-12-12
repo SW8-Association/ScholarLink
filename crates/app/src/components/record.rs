@@ -4,8 +4,8 @@
 
 use dioxus::prelude::*;
 use domain::{
-    Enrollment, EnrollmentStatus, ExamResult, IdPoorRecord, IdPoorStatus, Lang, Lookup, MsgKey,
-    RecordKind, UnavailableReason,
+    Enrollment, EnrollmentStatus, Evidence, ExamResult, IdPoorRecord, IdPoorStatus, Lang, Lookup,
+    MsgKey, RecordKind, UnavailableReason,
 };
 use time::{Date, OffsetDateTime};
 
@@ -159,6 +159,21 @@ impl RecordView {
             RecordView::Unavailable { .. } => (Icon::RefreshCw, MsgKey::LookupUnavailable),
         }
     }
+}
+
+/// The three rows of an application's evidence, in the order the records are fetched.
+pub fn record_views(lang: Lang, ev: &Evidence, today: Date) -> [(RecordKind, RecordView); 3] {
+    [
+        (
+            RecordKind::IdPoor,
+            RecordView::idpoor(lang, &ev.idpoor, today),
+        ),
+        (RecordKind::BacII, RecordView::exam(lang, &ev.exam)),
+        (
+            RecordKind::Enrollment,
+            RecordView::enrollment(lang, &ev.enrollment),
+        ),
+    ]
 }
 
 /// `01a26928…` from a UUID; sandbox references are kept short too.
