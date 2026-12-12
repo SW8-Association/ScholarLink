@@ -1,0 +1,74 @@
+.committee-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--shell-text);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+.committee-preview-note {
+  padding: var(--space-1) var(--space-4);
+  border-block-end: 1px solid var(--line);
+  background: var(--surface-sunk);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.committee-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.committee-main {
+  display: flex;
+  flex: 1;
+}
+
+.committee-main .split {
+  width: 100%;
+  grid-template-columns: minmax(18rem, 26%) minmax(0, 1fr);
+  --split-height: calc(100dvh - 6rem);
+}
+
+.committee-queue,
+.committee-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.committee-queue-empty { padding: var(--space-4); }
+
+.committee-review-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.committee-review-grid h3,
+.committee-main .split-detail-body > section > h3 {
+  font-size: var(--text-lg);
+}
+
+.committee-checklist li {
+  border-block-start: 1px solid var(--line);
+  padding-block: var(--space-3);
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 60rem) {
+  .committee-main .split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 50rem) {
+  .committee-review-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 32rem) {
+  .committee-switch { order: 1; min-height: var(--control-compact); }
+  .shell-bar:has(.committee-switch) { flex-wrap: wrap; gap: 0 var(--space-3); }
+}

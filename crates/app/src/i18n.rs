@@ -4,6 +4,13 @@
 use dioxus::prelude::*;
 use domain::{Lang, MsgKey};
 
+pub const fn preview_label(lang: Lang, khmer: &'static str, english: &'static str) -> &'static str {
+    match lang {
+        Lang::Km => khmer,
+        Lang::En => english,
+    }
+}
+
 /// The current language signal (provided by the app root).
 pub fn use_lang() -> Signal<Lang> {
     use_context::<Signal<Lang>>()

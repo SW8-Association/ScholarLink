@@ -2,6 +2,7 @@
 
 use dioxus::prelude::*;
 use domain::{ApplicationId, Declaration, LookupState, MsgKey, RecordKind};
+use shared::GrantConsentRequest;
 
 use super::store::STORE;
 use super::{BackLink, LoadError, ScreenSkeleton, stub};
@@ -50,6 +51,7 @@ pub fn ConsentStep(id: ApplicationId) -> Element {
     let lang = use_lang()();
     let mut busy = use_signal(|| false);
     let mut failed = use_signal(|| None::<MsgKey>);
+    let mut allowed = use_signal(Vec::<RecordKind>::new);
     let mut program = use_resource(move || async move {
         stub::application(id).await?;
         let program_id = STORE.peek().application(id).map(|a| a.program_id);
@@ -65,6 +67,7 @@ pub fn ConsentStep(id: ApplicationId) -> Element {
             id: a.program_id,
         });
     let loaded = program.read().clone();
+    let ready = matches!(&loaded, Some(Ok(p)) if p.program.required_records.iter().all(|record| allowed.read().contains(record)));
     let body = match loaded {
         None => rsx! { ScreenSkeleton {} },
         Some(Err(e)) => {
@@ -83,11 +86,24 @@ pub fn ConsentStep(id: ApplicationId) -> Element {
                             div { class: "consent-head",
                                 Ico { icon: Icon::Building }
                                 div {
-                                    h2 { class: "source-name", {tr(lang, record.label())} }
+                                    label { class: "check source-name",
+                                        input {
+                                            r#type: "checkbox",
+                                            checked: allowed.read().contains(&record),
+                                            aria_describedby: "consent-{record:?}",
+                                            onchange: move |event| allowed.with_mut(|records| {
+                                                records.retain(|candidate| *candidate != record);
+                                                if event.checked() {
+                                                    records.push(record);
+                                                }
+                                            }),
+                                        }
+                                        span { {tr(lang, record.label())} }
+                                    }
                                     p { class: "caption", {tr(lang, record.ministry().label())} }
                                 }
                             }
-                            p { {domain::tf(lang, record.consent_purpose(), &[("date", &until)])} }
+                            p { id: "consent-{record:?}", {domain::tf(lang, record.consent_purpose(), &[("date", &until)])} }
                         }
                     }
                 }
@@ -103,11 +119,12 @@ pub fn ConsentStep(id: ApplicationId) -> Element {
         ActionBar { failed: failed(),
             Button {
                 variant: ButtonVariant::Primary, block: true, icon: Icon::ShieldCheck, loading: busy(),
-                disabled: !matches!(*program.read(), Some(Ok(_))),
+                disabled: !ready,
                 onclick: move |_| async move {
                     busy.set(true);
                     failed.set(None);
-                    match stub::consent_and_verify(id).await {
+                    let request = GrantConsentRequest { records: allowed.peek().clone() };
+                    match stub::consent_and_verify(id, request).await {
                         Ok(()) => { navigator().replace(Route::RecordsStep { id }); }
                         Err(e) => failed.set(Some(e.message_key)),
                     }

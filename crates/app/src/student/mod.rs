@@ -4,6 +4,7 @@
 mod apply;
 mod privacy;
 mod programs;
+pub(crate) mod review_preview;
 mod status;
 mod store;
 mod stub;
@@ -20,7 +21,7 @@ use domain::MsgKey;
 
 use crate::Route;
 use crate::components::{ErrorState, LanguageSwitch, OfflineBanner, Skeleton};
-use crate::i18n::{tr, use_lang};
+use crate::i18n::{preview_label, tr, use_lang};
 use crate::icons::{Ico, Icon};
 use store::STORE;
 
@@ -53,7 +54,14 @@ pub fn Shell(children: Element) -> Element {
                     Ico { icon: Icon::ShieldCheck }
                     {tr(lang, MsgKey::AppName)}
                 }
+                Link { class: "committee-switch", to: Route::Committee {},
+                    {preview_label(lang, "គណៈកម្មការ", "Committee")}
+                }
                 LanguageSwitch {}
+            }
+            p { class: "committee-preview-note",
+                {preview_label(lang, "ទិន្នន័យសាកល្បង · ការផ្លាស់ប្តូររក្សាទុកតែក្នុងផ្ទាំងនេះ",
+                    "Demo data · Changes stay in this tab")}
             }
             if !ONLINE() {
                 div { class: "student-banner", OfflineBanner {} }

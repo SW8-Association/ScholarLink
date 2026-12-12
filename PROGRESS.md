@@ -85,3 +85,10 @@ Append only. Prefix each entry with `[core]` or `[web]`.
 - The stand-in keeps state in memory, so a page reload signs the student out.
 - `/impeccable audit` and `/impeccable clarify` haven't been run on the student screens yet.
 - The decided state (approved / waitlisted / not approved with the reason) can't be reached without the committee, so it hasn't been seen on screen yet. It renders through the same `Timeline` and decision-note components.
+
+## [web] Committee and student handoff preview (2026-12-12)
+
+- `/committee` reviews cases from the same tab-local store as the student flow. The queue supports name and flag filters, keyboard navigation, evidence and eligibility checks, and a decision with a required reason and expected version.
+- Submit Sophea, open her case and record approval, then return to the student view for the reason and the Privacy tab for the committee access entry. Dara is seeded for human review; Vichea enters the queue after the fixture retry succeeds.
+- Students grant each required record separately. Rejected or repeated submits leave the existing declaration and version intact, and old verification work cannot continue under replaced consent.
+- Run `dx serve --platform web` from `crates/app`. This preview uses the existing student stubs; live sessions, persistence, cross-device events, and server audit still need the application API.
