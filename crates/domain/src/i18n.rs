@@ -118,8 +118,8 @@ messages! {
     UnavailableBadResponse => "សេវាបានឆ្លើយតបជាទម្រង់ដែលយើងមិនអាចអានបាន", "The service sent an answer we could not read";
 
     // ---- Record values ----
-    PovertyLevel1 => "កម្រិត ១", "Level 1";
-    PovertyLevel2 => "កម្រិត ២", "Level 2";
+    PovertyLevel1 => "កម្រិត 1", "Level 1";
+    PovertyLevel2 => "កម្រិត 2", "Level 2";
     PovertyLevelNotStated => "មិនបានបញ្ជាក់កម្រិត", "Level not stated";
     IdPoorEligible => "ស្ថិតក្នុង IDPoor", "In IDPoor";
     IdPoorPending => "កំពុងវាយតម្លៃ", "Assessment pending";
@@ -141,8 +141,8 @@ messages! {
     OutcomeFail => "មិនបំពេញលក្ខខណ្ឌ", "Does not meet";
     OutcomeMissing => "កំពុងរង់ចាំកំណត់ត្រា", "Waiting for record";
     OutcomeNeedsHuman => "ត្រូវឱ្យអ្នកពិនិត្យសម្រេច", "Reviewer to decide";
-    ExplainIdPoorValidLevel1 => "គ្រួសារមានប័ណ្ណ IDPoor កម្រិត ១ ដែលនៅមានសុពលភាព។", "The household holds a valid IDPoor Level 1 card.";
-    ExplainIdPoorValidLevel2 => "គ្រួសារមានប័ណ្ណ IDPoor កម្រិត ២ ដែលនៅមានសុពលភាព។", "The household holds a valid IDPoor Level 2 card.";
+    ExplainIdPoorValidLevel1 => "គ្រួសារមានប័ណ្ណ IDPoor កម្រិត 1 ដែលនៅមានសុពលភាព។", "The household holds a valid IDPoor Level 1 card.";
+    ExplainIdPoorValidLevel2 => "គ្រួសារមានប័ណ្ណ IDPoor កម្រិត 2 ដែលនៅមានសុពលភាព។", "The household holds a valid IDPoor Level 2 card.";
     ExplainIdPoorValid => "គ្រួសារមានប័ណ្ណ IDPoor ដែលនៅមានសុពលភាព។", "The household holds a valid IDPoor card.";
     ExplainIdPoorExpired => "ប័ណ្ណ IDPoor ផុតសុពលភាពហើយ។ គ្រួសារអាចស្នើសុំបន្តនៅសាលាឃុំ ឬសង្កាត់។", "The IDPoor card has expired. The household can renew it at the commune office.";
     ExplainIdPoorPending => "ការវាយតម្លៃ IDPoor របស់គ្រួសារកំពុងដំណើរការ។", "The household's IDPoor assessment is in progress.";
@@ -227,6 +227,32 @@ messages! {
     ErrorRateLimited => "ព្យាយាមច្រើនដងពេក។ សូមរង់ចាំបន្តិចសិន។", "Too many attempts. Please wait a moment.";
     ErrorServiceUnavailable => "សេវាមួយមិនអាចប្រើបានបណ្តោះអាសន្ន។ ពាក្យសុំរបស់អ្នកនៅតែមានសុវត្ថិភាព។", "A service is temporarily unavailable. Your application is safe.";
     ErrorInternal => "មានបញ្ហានៅខាងយើង។ សូមព្យាយាមម្តងទៀត។", "Something went wrong on our side. Please try again.";
+
+    // ---- UI chrome and shared components ----
+    UiLanguage => "ភាសា", "Language";
+    UiSkipToContent => "រំលងទៅខ្លឹមសារ", "Skip to content";
+    UiLoading => "កំពុងផ្ទុក…", "Loading…";
+    UiTryAgain => "ព្យាយាមម្តងទៀត", "Try again";
+    UiRetryNow => "ព្យាយាមឥឡូវនេះ", "Try now";
+    UiDismiss => "បិទ", "Dismiss";
+    UiContinue => "បន្ត", "Continue";
+    UiBack => "ថយក្រោយ", "Back";
+    UiOfflineTitle => "អ្នកមិនបានភ្ជាប់អ៊ីនធឺណិតទេ", "You’re offline";
+    UiOfflineBody => "អ្វីដែលអ្នកបានបំពេញត្រូវបានរក្សាទុក។ យើងនឹងបន្តដោយស្វ័យប្រវត្តិ នៅពេលអ្នកភ្ជាប់វិញ។", "What you’ve entered is saved. We’ll carry on automatically when you’re back online.";
+    UiLoadErrorTitle => "យើងមិនអាចបើកទំព័រនេះបានទេ", "We couldn’t load this page";
+    UiCharCount => "{count} / {max} តួអក្សរ", "{count} / {max} characters";
+    RecordNotFoundDetail => "ក្រសួងមិនមានកំណត់ត្រានេះសម្រាប់អ្នកទេ។ គណៈកម្មការនឹងពិនិត្យដោយផ្ទាល់ ហើយវាមិនបញ្ឈប់ពាក្យសុំរបស់អ្នកទេ។", "The ministry has no record of this for you. A reviewer will look at it, and it doesn’t stop your application.";
+    RecordsProgress => "បានទទួល {done} ក្នុងចំណោម {total} កំណត់ត្រា", "{done} of {total} records received";
+    TimelineTitle => "ដំណើរការពាក្យសុំ", "Application timeline";
+    DecisionChooseOutcome => "ជ្រើសរើសការសម្រេច", "Choose a decision";
+    DecisionReasonHint => "សិស្សនឹងឃើញហេតុផលនេះ។ សូមសរសេរឱ្យច្បាស់ និងគួរសម។", "The student will see this reason. Write it plainly and respectfully.";
+    DecisionSubmit => "កត់ត្រាការសម្រេច", "Record decision";
+    QueueEmptyTitle => "មិនមានពាក្យសុំដែលត្រូវនឹងតម្រងទាំងនេះទេ", "No applications match these filters";
+    QueueEmptyBody => "សាកល្បងដកតម្រងមួយចេញ ឬស្វែងរកដោយឈ្មោះផ្សេង។", "Try removing a filter, or search for a different name.";
+    QueueClearFilters => "សម្អាតតម្រង", "Clear filters";
+    StudentNoApplicationsTitle => "អ្នកមិនទាន់បានដាក់ពាក្យសុំទេ", "You haven’t applied yet";
+    StudentNoApplicationsBody => "ជ្រើសរើសអាហារូបករណ៍មួយ ដើម្បីចាប់ផ្តើម។ កំណត់ត្រារបស់អ្នកនឹងត្រូវបានស្នើសុំពីក្រសួង ដូច្នេះអ្នកមិនចាំបាច់ផ្ញើឯកសារទេ។", "Choose a scholarship to start. Your records come from the ministries, so there are no documents to send.";
+    StudentBrowseScholarships => "មើលអាហារូបករណ៍", "See scholarships";
 }
 
 /// The message in `lang`.

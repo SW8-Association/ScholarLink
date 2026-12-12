@@ -51,3 +51,21 @@ Append only. Prefix each entry with `[core]` or `[web]`.
 **Known issues**
 - Impeccable `shot` needs Chromium, which isn't installed on this laptop. Screenshots were taken with headless Firefox instead.
 - Only Sophea maps to a sandbox person; in `CAMDX_MODE=sandbox` the other personas come back as not found.
+
+## [core] Phase 4: design system (2026-12-12)
+
+**Done**
+- `crates/app/assets/tokens.css`: colour roles with AA-measured pairs, Khmer-aware type scale and line heights, spacing, radius, minimal elevation, motion durations and easing (zeroed under reduced motion), z-index.
+- `crates/app/assets/main.css`: base styles, layout primitives (student page with the action pinned in the thumb zone, committee split view), and every component.
+- `crates/app/src/components/`: Button, TextField/TextArea/SelectField, Badge, StatusBadge, PriorityBadge, FlagNotice, FilterChip, **RecordRow** (4 states + arrival + live region), Stepper, Timeline, Toast/ToastRegion, EmptyState, ErrorState, OfflineBanner, Skeleton, QueueItemSkeleton, SortHeader, QueueRow, SplitView, DecisionBar, LanguageSwitch. Lucide icons are inlined (`icons.rs`).
+- Router with `/` (placeholder until Phase 5), `/styleguide`, and a not-found page. The language lives in a context signal and sets `<html lang>`.
+- `/styleguide`: every component in every state, Khmer and English, using the seeded personas. Checked at 390 px and 1440 px in both languages (no horizontal overflow, no coeng clipping). The Impeccable detector found nothing.
+- Fixed the release WASM build (`strip` removed from `wasm-release`).
+- Impeccable finish review: the first pass returned **fix** (8 items: orange on selection and on the stepper, the surface switch, a nested spacing leak, an audit note overflowing at 390 px, a priority glyph that read as punctuation, missing decision-bar states, mixed Khmer/Latin numerals, plus a denser committee record row). All were applied and checked on recaptures. `DESIGN.md` and `.impeccable/design.json` document the system for both laptops.
+
+**Next**
+- Phase 5: student flow, built only from these components (needs the W2 API on `main`, or a stub).
+
+**Known issues**
+- Firefox sometimes breaks Khmer text before "។". Chrome/Android (the student target) doesn't.
+- `dx` 0.7.12 warns that `dioxus` is 0.7.10 (held back by `rust-version`). Harmless.

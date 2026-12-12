@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T08:06:00+00:00",
+  "title": "Design System: ScholarLink",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink Navy",
+        "canonical": "var(--ink)",
+        "tonalRamp": [
+          "#1a2233",
+          "#1f3566",
+          "#2c4c91",
+          "#3963bc",
+          "#5e82cf",
+          "#89a4dc",
+          "#bccbeb",
+          "#eef1f6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "var(--ink-2)",
+        "tonalRamp": [
+          "#22242b",
+          "#353c50",
+          "#4b5572",
+          "#616f93",
+          "#818cac",
+          "#a3abc2",
+          "#cbcfdd",
+          "#f1f2f4"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "var(--ink-3)",
+        "tonalRamp": [
+          "#232529",
+          "#3a3e4b",
+          "#52596a",
+          "#6b738a",
+          "#8990a4",
+          "#a9aebc",
+          "#ced1d9",
+          "#f1f2f3"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "var(--paper)",
+        "tonalRamp": [
+          "#2c2920",
+          "#534a31",
+          "#776946",
+          "#9a885b",
+          "#b2a27b",
+          "#c6bb9f",
+          "#dfd8c8",
+          "#f4f3f0"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Warm White",
+        "canonical": "var(--surface)",
+        "tonalRamp": [
+          "#3d2e0f",
+          "#855800",
+          "#bd7e00",
+          "#f5a300",
+          "#ffb92e",
+          "#ffcc66",
+          "#ffe2a8",
+          "#faf5eb"
+        ]
+      },
+      "surface-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk",
+        "canonical": "var(--surface-sunk)",
+        "tonalRamp": [
+          "#2c2820",
+          "#534931",
+          "#766846",
+          "#9a865b",
+          "#b1a17c",
+          "#c6ba9f",
+          "#dfd8c9",
+          "#f4f3f0"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "var(--line)",
+        "tonalRamp": [
+          "#2b2821",
+          "#504734",
+          "#72654b",
+          "#948361",
+          "#ac9e81",
+          "#c3b8a2",
+          "#ddd7cb",
+          "#f4f3f1"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "var(--line-strong)",
+        "tonalRamp": [
+          "#2a2723",
+          "#4d4637",
+          "#6e634f",
+          "#8e8066",
+          "#a89c85",
+          "#bfb6a6",
+          "#dbd6cd",
+          "#f3f3f1"
+        ]
+      },
+      "line-input": {
+        "role": "neutral",
+        "displayName": "Line Input",
+        "canonical": "var(--line-input)",
+        "tonalRamp": [
+          "#282724",
+          "#48453c",
+          "#676256",
+          "#867f6f",
+          "#a09a8d",
+          "#b9b5ac",
+          "#d8d5d0",
+          "#f3f3f2"
+        ]
+      },
+      "orange": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "var(--orange)",
+        "tonalRamp": [
+          "#382314",
+          "#773a0e",
+          "#a95214",
+          "#db6b1a",
+          "#e98944",
+          "#efa976",
+          "#f6ceb1",
+          "#f8f1ec"
+        ]
+      },
+      "orange-hover": {
+        "role": "primary",
+        "displayName": "Orange Hover",
+        "canonical": "var(--orange-hover)",
+        "tonalRamp": [
+          "#3a2313",
+          "#7a3a0a",
+          "#ae520e",
+          "#e26a13",
+          "#ef893e",
+          "#f3a872",
+          "#f8ceaf",
+          "#f9f1ec"
+        ]
+      },
+      "orange-active": {
+        "role": "primary",
+        "displayName": "Orange Active",
+        "canonical": "var(--orange-active)",
+        "tonalRamp": [
+          "#372316",
+          "#723913",
+          "#a2511b",
+          "#d26923",
+          "#e1884c",
+          "#e9a87c",
+          "#f3ceb5",
+          "#f8f1ed"
+        ]
+      },
+      "orange-text": {
+        "role": "primary",
+        "displayName": "Orange Text",
+        "canonical": "var(--orange-text)",
+        "tonalRamp": [
+          "#3a2312",
+          "#7c3a08",
+          "#b1520c",
+          "#e66b0f",
+          "#f2893b",
+          "#f6a96f",
+          "#faceae",
+          "#f9f1ec"
+        ]
+      },
+      "orange-wash": {
+        "role": "primary",
+        "displayName": "Orange Wash",
+        "canonical": "var(--orange-wash)",
+        "tonalRamp": [
+          "#392614",
+          "#78400d",
+          "#aa5b12",
+          "#dd7618",
+          "#eb9342",
+          "#f0b075",
+          "#f7d2b1",
+          "#f8f2ec"
+        ]
+      },
+      "orange-line": {
+        "role": "primary",
+        "displayName": "Orange Line",
+        "canonical": "var(--orange-line)",
+        "tonalRamp": [
+          "#362416",
+          "#703d14",
+          "#a0561d",
+          "#d07025",
+          "#df8d4e",
+          "#e8ac7d",
+          "#f2d0b5",
+          "#f8f2ed"
+        ]
+      },
+      "success-text": {
+        "role": "state",
+        "displayName": "Verified Green",
+        "canonical": "var(--success-text)",
+        "tonalRamp": [
+          "#193326",
+          "#1c6841",
+          "#28945d",
+          "#34c179",
+          "#5ad295",
+          "#87deb1",
+          "#bbedd3",
+          "#eef7f2"
+        ]
+      },
+      "success-wash": {
+        "role": "state",
+        "displayName": "Verified Green Wash",
+        "canonical": "var(--success-wash)",
+        "tonalRamp": [
+          "#1f2d23",
+          "#2e5638",
+          "#427b50",
+          "#569f68",
+          "#77b687",
+          "#9cc9a7",
+          "#c7e1cd",
+          "#f0f5f1"
+        ]
+      },
+      "success-line": {
+        "role": "state",
+        "displayName": "Verified Green Line",
+        "canonical": "var(--success-line)",
+        "tonalRamp": [
+          "#1f2d23",
+          "#2e563a",
+          "#427b53",
+          "#559f6c",
+          "#77b68a",
+          "#9bcaa9",
+          "#c7e1ce",
+          "#f0f5f1"
+        ]
+      },
+      "danger-text": {
+        "role": "state",
+        "displayName": "Not-approved Red",
+        "canonical": "var(--danger-text)",
+        "tonalRamp": [
+          "#341a19",
+          "#691f1b",
+          "#962d27",
+          "#c23a33",
+          "#d45f59",
+          "#df8a86",
+          "#edbdba",
+          "#f7eeee"
+        ]
+      },
+      "danger-wash": {
+        "role": "state",
+        "displayName": "Not-approved Red Wash",
+        "canonical": "var(--danger-wash)",
+        "tonalRamp": [
+          "#351b17",
+          "#6d2317",
+          "#9b3221",
+          "#ca412b",
+          "#da6553",
+          "#e48f81",
+          "#f0bfb8",
+          "#f7efed"
+        ]
+      },
+      "danger-line": {
+        "role": "state",
+        "displayName": "Not-approved Red Line",
+        "canonical": "var(--danger-line)",
+        "tonalRamp": [
+          "#321d1b",
+          "#642721",
+          "#8e382e",
+          "#b9493c",
+          "#cc6c61",
+          "#d9938c",
+          "#eac2be",
+          "#f6efee"
+        ]
+      },
+      "info-text": {
+        "role": "state",
+        "displayName": "Retrying Slate",
+        "canonical": "var(--info-text)",
+        "tonalRamp": [
+          "#1c2531",
+          "#243d60",
+          "#345789",
+          "#4371b2",
+          "#678fc6",
+          "#90add5",
+          "#c0d0e7",
+          "#eff2f6"
+        ]
+      },
+      "info-wash": {
+        "role": "state",
+        "displayName": "Retrying Slate Wash",
+        "canonical": "var(--info-wash)",
+        "tonalRamp": [
+          "#1c2530",
+          "#253e5f",
+          "#355888",
+          "#4573b0",
+          "#6990c4",
+          "#91aed4",
+          "#c1d1e7",
+          "#eff2f6"
+        ]
+      },
+      "info-line": {
+        "role": "state",
+        "displayName": "Retrying Slate Line",
+        "canonical": "var(--info-line)",
+        "tonalRamp": [
+          "#1d252f",
+          "#293f5c",
+          "#3a5983",
+          "#4b74aa",
+          "#6e91bf",
+          "#95aed0",
+          "#c3d1e5",
+          "#eff2f5"
+        ]
+      },
+      "shell-text": {
+        "role": "shell",
+        "displayName": "Shell Text",
+        "canonical": "var(--shell-text)",
+        "tonalRamp": [
+          "#2c2920",
+          "#534a31",
+          "#776946",
+          "#9a885b",
+          "#b2a27b",
+          "#c6bb9f",
+          "#dfd8c8",
+          "#f4f3f0"
+        ]
+      },
+      "shell-text-2": {
+        "role": "shell",
+        "displayName": "Shell Text 2",
+        "canonical": "var(--shell-text-2)",
+        "tonalRamp": [
+          "#21242c",
+          "#323c52",
+          "#485575",
+          "#5d6e98",
+          "#7d8caf",
+          "#a0abc5",
+          "#c9cfde",
+          "#f0f2f4"
+        ]
+      },
+      "shell-line": {
+        "role": "shell",
+        "displayName": "Shell Line",
+        "canonical": "var(--shell-line)",
+        "tonalRamp": [
+          "#1e232e",
+          "#2c3959",
+          "#3e517f",
+          "#5069a4",
+          "#7388ba",
+          "#98a8cd",
+          "#c5cee3",
+          "#f0f1f5"
+        ]
+      },
+      "shell-hover": {
+        "role": "shell",
+        "displayName": "Shell Hover",
+        "canonical": "var(--shell-hover)",
+        "tonalRamp": [
+          "#1c2231",
+          "#243661",
+          "#334d8a",
+          "#4264b3",
+          "#6683c7",
+          "#8fa4d6",
+          "#c0cce8",
+          "#eff1f6"
+        ]
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Selection",
+        "canonical": "var(--selection)",
+        "tonalRamp": [
+          "#382514",
+          "#763e0e",
+          "#a85914",
+          "#da731b",
+          "#e89045",
+          "#eeae77",
+          "#f6d1b2",
+          "#f8f2ec"
+        ]
+      },
+      "select-wash": {
+        "role": "neutral",
+        "displayName": "Select Wash",
+        "canonical": "var(--select-wash)",
+        "tonalRamp": [
+          "#21242c",
+          "#323c53",
+          "#475576",
+          "#5c6e99",
+          "#7c8cb1",
+          "#9fabc6",
+          "#c9cfde",
+          "#f0f1f4"
+        ]
+      },
+      "row-hover": {
+        "role": "neutral",
+        "displayName": "Row Hover",
+        "canonical": "var(--row-hover)",
+        "tonalRamp": [
+          "#322a1a",
+          "#654e1f",
+          "#906f2c",
+          "#bb903a",
+          "#cea95f",
+          "#dbc08a",
+          "#ebdbbd",
+          "#f6f4ee"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Surface Raised",
+        "canonical": "var(--surface-raised)",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "toast-success": {
+        "role": "shell",
+        "displayName": "Toast Success",
+        "canonical": "var(--toast-success)",
+        "tonalRamp": [
+          "#1c3024",
+          "#255f3b",
+          "#358753",
+          "#45b06c",
+          "#69c48a",
+          "#91d4aa",
+          "#c1e7cf",
+          "#eff6f1"
+        ]
+      },
+      "toast-danger": {
+        "role": "shell",
+        "displayName": "Toast Danger",
+        "canonical": "var(--toast-danger)",
+        "tonalRamp": [
+          "#381815",
+          "#751810",
+          "#a62216",
+          "#d82d1d",
+          "#e65447",
+          "#ed8278",
+          "#f5b8b3",
+          "#f8edec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "screen-title-desktop": {
+        "displayName": "Screen Title Desktop",
+        "purpose": "One screen title per desktop screen."
+      },
+      "screen-title-mobile": {
+        "displayName": "Screen Title Mobile",
+        "purpose": "One screen title per mobile screen."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Detail-panel and styleguide sections."
+      },
+      "record-value": {
+        "displayName": "Record Value",
+        "purpose": "The fact inside a Verified Record row."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Latin copy and controls."
+      },
+      "body-km": {
+        "displayName": "Body Km",
+        "purpose": "Khmer copy: line-height 1.7, never tracked or uppercased."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges, chips, table, hints, field labels."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Provenance, timeline meta, table sub-lines; tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sticky",
+        "value": "0 -1px 0 var(--line), 0 -8px 20px -12px rgb(19 33 63 / 0.18)",
+        "purpose": "Student action bar and committee decision bar pinned to the bottom edge."
+      },
+      {
+        "name": "shadow-float",
+        "value": "0 10px 28px -10px rgb(19 33 63 / 0.32), 0 2px 6px -2px rgb(19 33 63 / 0.12)",
+        "purpose": "Toasts only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dur-fast",
+        "value": "120ms",
+        "purpose": "Hover, press, border colour."
+      },
+      {
+        "name": "dur-base",
+        "value": "200ms",
+        "purpose": "Record row border/background change."
+      },
+      {
+        "name": "dur-slow",
+        "value": "320ms",
+        "purpose": "Toast entrance."
+      },
+      {
+        "name": "dur-arrive",
+        "value": "420ms",
+        "purpose": "A record resolving: content rises 6px and unclips; icon pops from scale 0.6."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for all transitions and arrivals."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Skeleton pulse (1.6s)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all --dur-* = 0ms; spin, pulse, arrival and toast animations off",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "30rem"
+      },
+      {
+        "name": "stack-decision",
+        "value": "40rem"
+      },
+      {
+        "name": "stack-split",
+        "value": "60rem"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "touch",
+        "value": "48px"
+      },
+      {
+        "name": "control-compact",
+        "value": "36px"
+      },
+      {
+        "name": "student-max",
+        "value": "30rem"
+      },
+      {
+        "name": "measure",
+        "value": "65ch"
+      }
+    ],
+    "selection": {
+      "row": "background var(--select-wash) + 2px ink outline (table) or inset ring (queue); never orange"
+    },
+    "focus": {
+      "ring": "3px solid var(--ink), offset 2px",
+      "onShell": "var(--orange)",
+      "input": "0 0 0 2px var(--surface), 0 0 0 4px var(--ink)"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one orange action per screen; ink text, never white.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Apply with CamDigiKey</button>",
+      "css": ":root{--ink:#13213f;--ink-2:#4a5470;--ink-3:#5c6377;--paper:#f5f3ee;--surface:#fffdf9;--surface-sunk:#ece8df;--line:#ddd7cb;--line-input:#8c8575;--orange:#e8833a;--orange-hover:#f0904a;--orange-active:#dd7631;--orange-text:#a84e0b;--orange-wash:#fcefe3;--orange-line:#eab48a;--success-text:#1d6b43;--success-wash:#e5f1e8;--info-text:#34588a;--info-wash:#e8eef6;--info-line:#b4c6de;--font-ui:'Kantumruy Pro','Noto Sans Khmer',system-ui,sans-serif} .ds-icon{width:1.25em;height:1.25em;vertical-align:-0.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .ds-icon-sm{width:0.875rem;height:0.875rem} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:48px;padding:0.5rem 1.25rem;border:1px solid transparent;border-radius:10px;font:600 1rem/1.25 var(--font-ui);cursor:pointer;transition:background-color 120ms cubic-bezier(0.16,1,0.3,1),border-color 120ms,transform 120ms} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px} .ds-btn-primary{background:var(--orange);color:var(--ink)} .ds-btn-primary:hover{background:var(--orange-hover)} .ds-btn-primary:active{background:var(--orange-active)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every non-primary action.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/></svg><span>Try again</span></button>",
+      "css": ":root{--ink:#13213f;--ink-2:#4a5470;--ink-3:#5c6377;--paper:#f5f3ee;--surface:#fffdf9;--surface-sunk:#ece8df;--line:#ddd7cb;--line-input:#8c8575;--orange:#e8833a;--orange-hover:#f0904a;--orange-active:#dd7631;--orange-text:#a84e0b;--orange-wash:#fcefe3;--orange-line:#eab48a;--success-text:#1d6b43;--success-wash:#e5f1e8;--info-text:#34588a;--info-wash:#e8eef6;--info-line:#b4c6de;--font-ui:'Kantumruy Pro','Noto Sans Khmer',system-ui,sans-serif} .ds-icon{width:1.25em;height:1.25em;vertical-align:-0.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .ds-icon-sm{width:0.875rem;height:0.875rem} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:48px;padding:0.5rem 1.25rem;border:1px solid transparent;border-radius:10px;font:600 1rem/1.25 var(--font-ui);cursor:pointer;transition:background-color 120ms cubic-bezier(0.16,1,0.3,1),border-color 120ms,transform 120ms} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px} .ds-btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-input)} .ds-btn-secondary:hover{border-color:var(--ink);background:#ffffff}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label, hint, 48px control; invalid shows a 2px danger border and error line.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-ph\">Phone number</label><p class=\"ds-hint\">We only use it for decision updates.</p><input id=\"ds-ph\" class=\"ds-input\" value=\"012 345 678\"></div>",
+      "css": ":root{--ink:#13213f;--ink-2:#4a5470;--ink-3:#5c6377;--paper:#f5f3ee;--surface:#fffdf9;--surface-sunk:#ece8df;--line:#ddd7cb;--line-input:#8c8575;--orange:#e8833a;--orange-hover:#f0904a;--orange-active:#dd7631;--orange-text:#a84e0b;--orange-wash:#fcefe3;--orange-line:#eab48a;--success-text:#1d6b43;--success-wash:#e5f1e8;--info-text:#34588a;--info-wash:#e8eef6;--info-line:#b4c6de;--font-ui:'Kantumruy Pro','Noto Sans Khmer',system-ui,sans-serif} .ds-icon{width:1.25em;height:1.25em;vertical-align:-0.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .ds-icon-sm{width:0.875rem;height:0.875rem} .ds-field{display:flex;flex-direction:column;gap:0.25rem;font-family:var(--font-ui);color:var(--ink)} .ds-label{font-weight:600} .ds-hint{margin:0;color:var(--ink-2);font-size:0.875rem} .ds-input{min-height:48px;padding:0.5rem 0.75rem;background:var(--surface);color:var(--ink);border:1px solid var(--line-input);border-radius:6px;font:1rem var(--font-ui)} .ds-input:hover{border-color:var(--ink-2)} .ds-input:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Status as icon + text + tone pill.",
+      "html": "<span class=\"ds-badge ds-tone-success\"><svg class=\"ds-icon ds-icon-b\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg><span>Approved</span></span>",
+      "css": ":root{--ink:#13213f;--ink-2:#4a5470;--ink-3:#5c6377;--paper:#f5f3ee;--surface:#fffdf9;--surface-sunk:#ece8df;--line:#ddd7cb;--line-input:#8c8575;--orange:#e8833a;--orange-hover:#f0904a;--orange-active:#dd7631;--orange-text:#a84e0b;--orange-wash:#fcefe3;--orange-line:#eab48a;--success-text:#1d6b43;--success-wash:#e5f1e8;--info-text:#34588a;--info-wash:#e8eef6;--info-line:#b4c6de;--font-ui:'Kantumruy Pro','Noto Sans Khmer',system-ui,sans-serif} .ds-icon{width:1.25em;height:1.25em;vertical-align:-0.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .ds-icon-sm{width:0.875rem;height:0.875rem} .ds-badge{display:inline-flex;align-items:center;gap:0.25rem;padding:0.125rem 0.5rem;border-radius:999px;border:1px solid transparent;font:600 0.875rem/1.5 var(--font-ui);white-space:nowrap} .ds-icon-b{width:1rem;height:1rem} .ds-tone-success{color:var(--success-text);background:var(--success-wash);border-color:#a9d1b5}"
+    },
+    {
+      "name": "Flag Notice",
+      "kind": "custom",
+      "refersTo": "flag",
+      "description": "An attention fact for the reviewer, never a verdict.",
+      "html": "<div class=\"ds-flag\"><svg class=\"ds-icon ds-icon-sm\" viewBox=\"0 0 24 24\"><path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\"/></svg><div><p class=\"ds-flag-title\">Self-declared low income, not in IDPoor</p><p class=\"ds-flag-help\">Check the household details before deciding.</p></div></div>",
+      "css": ":root{--ink:#13213f;--ink-2:#4a5470;--ink-3:#5c6377;--paper:#f5f3ee;--surface:#fffdf9;--surface-sunk:#ece8df;--line:#ddd7cb;--line-input:#8c8575;--orange:#e8833a;--orange-hover:#f0904a;--orange-active:#dd7631;--orange-text:#a84e0b;--orange-wash:#fcefe3;--orange-line:#eab48a;--success-text:#1d6b43;--success-wash:#e5f1e8;--info-text:#34588a;--info-wash:#e8eef6;--info-line:#b4c6de;--font-ui:'Kantumruy Pro','Noto Sans Khmer',system-ui,sans-serif} .ds-icon{width:1.25em;height:1.25em;vertical-align:-0.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .ds-icon-sm{width:0.875rem;height:0.875rem} .ds-flag{display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem 0.75rem;border-radius:6px;color:var(--ink);background:var(--orange-wash);border:1px solid var(--orange-line);font:0.875rem/1.5 var(--font-ui)} .ds-flag>.ds-icon{color:var(--orange-text);margin-top:0.15em;width:1rem;height:1rem} .ds-flag p{margin:0} .ds-flag-title{font-weight:600} .ds-flag-help{color:var(--ink-2)}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Queue filter toggle; pressed is solid ink.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Flagged <span class=\"ds-count\">3</span></button> <button class=\"ds-chip\" aria-pressed=\"false\">High priority</button>",
+      "css": ":root{--ink:#13213f;--ink-2:#4a5470;--ink-3:#5c6377;--paper:#f5f3ee;--surface:#fffdf9;--surface-sunk:#ece8df;--line:#ddd7cb;--line-input:#8c8575;--orange:#e8833a;--orange-hover:#f0904a;--orange-active:#dd7631;--orange-text:#a84e0b;--orange-wash:#fcefe3;--orange-line:#eab48a;--success-text:#1d6b43;--success-wash:#e5f1e8;--info-text:#34588a;--info-wash:#e8eef6;--info-line:#b4c6de;--font-ui:'Kantumruy Pro','Noto Sans Khmer',system-ui,sans-serif} .ds-icon{width:1.25em;height:1.25em;vertical-align:-0.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .ds-icon-sm{width:0.875rem;height:0.875rem} .ds-chip{display:inline-flex;align-items:center;gap:0.25rem;min-height:36px;padding:0.25rem 0.75rem;border:1px solid var(--line-input);border-radius:999px;background:var(--surface);color:var(--ink);font:500 0.875rem var(--font-ui);cursor:pointer} .ds-chip:hover{border-color:var(--ink)} .ds-chip:focus-visible{outline:3px solid var(--ink);outline-offset:2px} .ds-chip[aria-pressed=true]{background:var(--ink);color:#f5f3ee;border-color:var(--ink)} .ds-count{opacity:0.8;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Verified Record Row",
+      "kind": "card",
+      "refersTo": "record-row",
+      "description": "Signature: one government fact with ministry, fetch time and short X-Road id.",
+      "html": "<ul class=\"ds-records\"><li class=\"ds-record\"><div class=\"ds-record-icon\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg></div><div class=\"ds-record-body\"><div class=\"ds-record-head\"><h3 class=\"ds-record-name\">IDPoor status</h3><span class=\"ds-record-state\">Verified</span></div><p class=\"ds-record-value\">In IDPoor · Level 1</p><p class=\"ds-record-detail\">Valid until 30 Jun 2027</p><div class=\"ds-record-source\"><span class=\"ds-src\"><svg class=\"ds-icon ds-icon-sm\" viewBox=\"0 0 24 24\"><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01\"/></svg><span>Ministry of Planning</span></span><span class=\"ds-src ds-src-sub\"><span>fetched 10:42</span><span>X-Road 01a26928…</span></span></div></div></li></ul>",
+      "css": ":root{--ink:#13213f;--ink-2:#4a5470;--ink-3:#5c6377;--paper:#f5f3ee;--surface:#fffdf9;--surface-sunk:#ece8df;--line:#ddd7cb;--line-input:#8c8575;--orange:#e8833a;--orange-hover:#f0904a;--orange-active:#dd7631;--orange-text:#a84e0b;--orange-wash:#fcefe3;--orange-line:#eab48a;--success-text:#1d6b43;--success-wash:#e5f1e8;--info-text:#34588a;--info-wash:#e8eef6;--info-line:#b4c6de;--font-ui:'Kantumruy Pro','Noto Sans Khmer',system-ui,sans-serif} .ds-icon{width:1.25em;height:1.25em;vertical-align:-0.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .ds-icon-sm{width:0.875rem;height:0.875rem} .ds-records{list-style:none;margin:0;padding:0;font-family:var(--font-ui);color:var(--ink)} .ds-record{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:0.75rem;padding:1rem;background:var(--surface);border:1px solid var(--line);border-radius:10px} .ds-record-icon{width:2rem;height:2rem;display:grid;place-items:center;border-radius:999px;color:var(--success-text);background:var(--success-wash)} .ds-record-body{display:flex;flex-direction:column;gap:0.25rem;min-width:0} .ds-record-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:0.75rem} .ds-record-name{margin:0;font-size:1rem;font-weight:600} .ds-record-state{font-size:0.875rem;font-weight:600;color:var(--success-text)} .ds-record-value{margin:0;font-size:1.125rem;font-weight:600} .ds-record-detail{margin:0;color:var(--ink-2);font-size:0.875rem} .ds-record-source{display:flex;flex-direction:column;margin-top:0.25rem;padding-top:0.5rem;border-top:1px dashed var(--line);color:var(--ink-3);font-size:0.8125rem;font-variant-numeric:tabular-nums} .ds-src{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:0.5rem} .ds-src-sub{column-gap:0.75rem;padding-left:1.375rem}"
+    },
+    {
+      "name": "Record Row: Unavailable",
+      "kind": "card",
+      "refersTo": "record-row-unavailable",
+      "description": "Ministry service down: slate row, reason, retry; never blames the student.",
+      "html": "<div class=\"ds-record ds-unavail\"><div class=\"ds-record-icon\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/></svg></div><div><div class=\"ds-record-head\"><strong>IDPoor status</strong><span class=\"ds-record-state\">Service unavailable</span></div><p class=\"ds-record-detail\">The ministry service is not answering. We will retry automatically.</p></div></div>",
+      "css": ":root{--ink:#13213f;--ink-2:#4a5470;--ink-3:#5c6377;--paper:#f5f3ee;--surface:#fffdf9;--surface-sunk:#ece8df;--line:#ddd7cb;--line-input:#8c8575;--orange:#e8833a;--orange-hover:#f0904a;--orange-active:#dd7631;--orange-text:#a84e0b;--orange-wash:#fcefe3;--orange-line:#eab48a;--success-text:#1d6b43;--success-wash:#e5f1e8;--info-text:#34588a;--info-wash:#e8eef6;--info-line:#b4c6de;--font-ui:'Kantumruy Pro','Noto Sans Khmer',system-ui,sans-serif} .ds-icon{width:1.25em;height:1.25em;vertical-align:-0.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .ds-icon-sm{width:0.875rem;height:0.875rem} .ds-record{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:0.75rem;padding:1rem;border-radius:10px;font-family:var(--font-ui);color:var(--ink)} .ds-unavail{background:var(--info-wash);border:1px solid var(--info-line)} .ds-record-icon{width:2rem;height:2rem;display:grid;place-items:center;border-radius:999px;color:var(--info-text);background:var(--surface)} .ds-record-head{display:flex;justify-content:space-between;gap:0.75rem;flex-wrap:wrap} .ds-record-state{font-size:0.875rem;font-weight:600;color:var(--info-text)} .ds-record-detail{margin:0.25rem 0 0;color:var(--ink-2);font-size:0.875rem}"
+    },
+    {
+      "name": "Shell Bar",
+      "kind": "nav",
+      "refersTo": "shell-bar",
+      "description": "Navy sticky header with brand and language switch.",
+      "html": "<header class=\"ds-shell\"><span class=\"ds-brand\">ScholarLink</span><span class=\"ds-lang\"><button aria-pressed=\"true\">ខ្មែរ</button><button aria-pressed=\"false\">English</button></span></header>",
+      "css": ":root{--ink:#13213f;--ink-2:#4a5470;--ink-3:#5c6377;--paper:#f5f3ee;--surface:#fffdf9;--surface-sunk:#ece8df;--line:#ddd7cb;--line-input:#8c8575;--orange:#e8833a;--orange-hover:#f0904a;--orange-active:#dd7631;--orange-text:#a84e0b;--orange-wash:#fcefe3;--orange-line:#eab48a;--success-text:#1d6b43;--success-wash:#e5f1e8;--info-text:#34588a;--info-wash:#e8eef6;--info-line:#b4c6de;--font-ui:'Kantumruy Pro','Noto Sans Khmer',system-ui,sans-serif} .ds-icon{width:1.25em;height:1.25em;vertical-align:-0.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .ds-icon-sm{width:0.875rem;height:0.875rem} .ds-shell{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px;padding:0.5rem 1rem;background:var(--ink);color:#f5f3ee;font-family:var(--font-ui)} .ds-brand{font-weight:600;font-size:1.125rem} .ds-lang{display:inline-flex;padding:2px;border-radius:6px;border:1px solid #2a3756} .ds-lang button{min-height:40px;min-width:4.5rem;padding:0 0.75rem;border:0;border-radius:4px;background:transparent;color:#b9c1d4;font:500 0.875rem var(--font-ui);cursor:pointer} .ds-lang button:hover{color:#f5f3ee} .ds-lang button:focus-visible{outline:3px solid var(--orange);outline-offset:2px} .ds-lang button[aria-pressed=true]{background:#f5f3ee;color:var(--ink);font-weight:600}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Records Desk",
+    "overview": "**Creative North Star: \"The Records Desk\"**\n\nScholarLink is a records desk, not a form. The interface shows government facts arriving with their provenance: which ministry answered, when, and under which X-Road message id. It skips the category's defaults (upload boxes, document thumbnails, grey admin chrome). The student and the committee look at the same facts in the same shapes, so trust carries from one surface to the other.\n\nThe material is ink navy type and shell on warm paper, with warm-white working surfaces divided by fine warm-grey rules. Colour does work only. Signal orange marks the one primary action and attention states. Green, red and slate show up only as state, and always next to an icon and a word. Craft lives in type, spacing, states and copy. Depth is nearly absent.\n\nBoth surfaces are Operate mode. The student surface is one column at 360 to 430 px, with 48 px targets and the action pinned in the thumb zone. The committee surface is a dense desktop split view at 1280 to 1600 px, with 36 px pointer controls.",
+    "keyCharacteristics": [
+      "Provenance on every verified value (ministry, fetch time, short X-Road id).",
+      "One family, Kantumruy Pro, self-hosted and split by script; Khmer-first line heights.",
+      "Flat: hairline borders and tonal layers, with shadows only on sticky bars and toasts.",
+      "Orange is rationed: one primary action per screen, plus attention.",
+      "Every status is icon + text + colour, never colour alone."
+    ],
+    "rules": [
+      {
+        "name": "The Navy-on-Orange Rule",
+        "body": "Never put white text on orange: white on #e8833a fails AA. Primary buttons carry ink text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rationed Signal Rule",
+        "body": "Orange is for the one primary action on a screen and for attention states (flags, needs-info, attention records). Selection is never orange: selected rows use the ink-tinted Select Wash (#e6e9f0) with a 2 px ink outline, so a selected row never reads as a flag. If removing the orange loses no meaning, it shouldn't be there.",
+        "section": "colors"
+      },
+      {
+        "name": "The Neutral Fact Rule",
+        "body": "Poverty status and \"not found\" are facts, not failures. \"Not found\" uses neutral ink-2 on sunk, never red, and a flag is orange attention, never danger.",
+        "section": "colors"
+      },
+      {
+        "name": "The Khmer Height Rule",
+        "body": "`:lang(km)` sets line-height 1.7 (1.6 on headings, buttons and badges), with letter-spacing normal and no text-transform. Latin uses 1.5 (1.25 on headings). Buttons in Khmer swap to 1.6 and trim their block padding so coeng and stacked vowels never clip. Never set letter-spacing or uppercase on anything that can render Khmer.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Dates, times, counts, step labels and X-Road ids use `tabular-nums` (`.tabular`, `.num`, `time`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Latin Digits Rule",
+        "body": "In Khmer strings, data numerals use Latin digits (\"កម្រិត 1\", \"ឆ្នាំ 2027\", \"12 ធ្នូ 2026\"), so values match the ministry records and line up in tables.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pinned-Only Shadow Rule",
+        "body": "A shadow means \"this floats over content\": a sticky bar or a toast. Cards, rows and panels get a border, never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build every screen from `components::*` and `tokens.css` variables. A new value goes into `tokens.css` by agreement, not inline.",
+      "**Do** show every government value in a `RecordRow` with ministry, fetch time and short X-Road id, on both surfaces.",
+      "**Do** use one primary (orange, ink text) button per screen. Use secondary, quiet or compact for everything else.",
+      "**Do** pair every status colour with its Lucide icon and a word, as `StatusBadge`, `FlagNotice` and `PriorityBadge` already do.",
+      "**Do** keep Khmer at line-height 1.7 (1.6 tight), with no tracking or caps, and check that coeng doesn't clip in buttons, chips and badges.",
+      "**Do** use 48 px controls on the student surface and `compact` (36 px) on the committee surface.",
+      "**Do** use `tabular-nums` for dates, times, counts and ids.",
+      "**Do** respect `prefers-reduced-motion`; animate records only on the verifying screen."
+    ],
+    "donts": [
+      "**Don't** put white text on orange (#e8833a). It fails AA.",
+      "**Don't** use orange for decoration, selection, progress, section accents or icons that carry no attention meaning.",
+      "**Don't** show \"not found in IDPoor\" or a flag in danger red. It's a neutral fact or an attention flag for a person to decide on.",
+      "**Don't** add shadows to cards, rows or panels. Shadows belong only to sticky bars (`--shadow-sticky`) and toasts (`--shadow-float`).",
+      "**Don't** nest panels inside panels, or round corners beyond 14 px except for pills.",
+      "**Don't** use emoji, a second icon set, gradients, glass effects or glows.",
+      "**Don't** concatenate translated fragments. Use a whole `MsgKey` with `tf` placeholders."
+    ]
+  }
+}

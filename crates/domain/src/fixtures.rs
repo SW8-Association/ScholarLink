@@ -34,7 +34,7 @@ pub fn moeys_program() -> ScholarshipProgram {
         id: ProgramId(Uuid::from_u128(0x0193_b8f4_0000_7000_8000_0000_0000_0001)),
         code: "MOEYS-2027".into(),
         name: LocalizedText::new(
-            "អាហារូបករណ៍ថ្នាក់ឧត្តមសិក្សា ឆ្នាំ ២០២៧",
+            "អាហារូបករណ៍ថ្នាក់ឧត្តមសិក្សា ឆ្នាំ 2027",
             "Higher Education Scholarship 2027",
         ),
         provider: LocalizedText::new(
