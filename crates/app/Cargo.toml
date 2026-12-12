@@ -11,7 +11,9 @@ publish.workspace = true
 domain = { workspace = true, features = ["fixtures"] }
 shared.workspace = true
 dioxus.workspace = true
-time.workspace = true
+# wasm-bindgen: OffsetDateTime::now_utc on wasm32 (js-sys is already in the tree).
+time = { workspace = true, features = ["wasm-bindgen"] }
+uuid.workspace = true
 
 [features]
 default = ["web"]

@@ -253,6 +253,59 @@ messages! {
     StudentNoApplicationsTitle => "អ្នកមិនទាន់បានដាក់ពាក្យសុំទេ", "You haven’t applied yet";
     StudentNoApplicationsBody => "ជ្រើសរើសអាហារូបករណ៍មួយ ដើម្បីចាប់ផ្តើម។ កំណត់ត្រារបស់អ្នកនឹងត្រូវបានស្នើសុំពីក្រសួង ដូច្នេះអ្នកមិនចាំបាច់ផ្ញើឯកសារទេ។", "Choose a scholarship to start. Your records come from the ministries, so there are no documents to send.";
     StudentBrowseScholarships => "មើលអាហារូបករណ៍", "See scholarships";
+
+    // ---- Student flow (Phase 5) ----
+    UiCancel => "បោះបង់", "Cancel";
+    WelcomeBody => "ចូលដោយប្រើ CamDigiKey។ ដោយមានការយល់ព្រមពីអ្នក យើងស្នើសុំស្ថានភាព IDPoor លទ្ធផលបាក់ឌុប និងព័ត៌មានចុះឈ្មោះចូលរៀនរបស់អ្នកពីក្រសួង ដូច្នេះអ្នកមិនចាំបាច់ប្រមូលឯកសារទេ។", "Sign in with CamDigiKey. With your consent, we ask the ministries for your IDPoor status, BacII result and enrollment, so there are no papers to collect.";
+    WelcomePrivacy => "អ្នកជាអ្នកសម្រេចថាត្រូវចែករំលែកអ្វីខ្លះ ហើយអ្នកអាចមើលថានរណាបានមើលទិន្នន័យរបស់អ្នកគ្រប់ពេល។", "You decide what is shared, and you can see who viewed your data at any time.";
+    SignInProgress => "កំពុងចូលគណនី…", "Signing you in…";
+    NavScholarships => "អាហារូបករណ៍", "Scholarships";
+    NavPrivacy => "ឯកជនភាព", "Privacy";
+    NavSettings => "ការកំណត់", "Settings";
+    ProgramsEmptyTitle => "មិនទាន់មានអាហារូបករណ៍បើកទទួលពាក្យនៅពេលនេះទេ", "No scholarships are open right now";
+    ProgramsEmptyBody => "អាហារូបករណ៍ថ្មីនឹងបង្ហាញនៅទីនេះភ្លាមៗ នៅពេលវាបើក។", "New scholarships appear here as soon as they open.";
+    ProgramApplyBy => "ដាក់ពាក្យត្រឹមថ្ងៃទី {date}", "Apply by {date}";
+    ProgramSeats => "{count} កន្លែង", "{count} places";
+    ProgramProvider => "ផ្តល់ដោយ", "Offered by";
+    ProgramDeadline => "ថ្ងៃផុតកំណត់", "Deadline";
+    ProgramPlaces => "ចំនួនកន្លែង", "Places";
+    ProgramWhoFor => "សម្រាប់អ្នកណា", "Who it’s for";
+    ProgramRecordsTitle => "កំណត់ត្រាដែលយើងនឹងស្នើសុំ ដោយមានការយល់ព្រមពីអ្នក", "Records we’ll ask for, with your consent";
+    ProgramNoDocuments => "អ្នកមិនចាំបាច់ផ្ញើឯកសារ រូបថត ឬលិខិតបញ្ជាក់ពីឃុំទេ។", "You don’t need to send documents, photos or commune letters.";
+    ApplyStart => "ចាប់ផ្តើមដាក់ពាក្យ", "Start application";
+    ApplicationYours => "ពាក្យសុំរបស់អ្នក", "Your application";
+    ApplicationView => "មើលពាក្យសុំ", "View application";
+    ApplicationContinue => "បន្តពាក្យសុំ", "Continue application";
+    ConsentTitle => "តើអ្នកយល់ព្រមឱ្យយើងស្នើសុំកំណត់ត្រាទាំងនេះទេ?", "Do you agree to us asking for these records?";
+    ConsentIntro => "ScholarLink ស្នើសុំពីក្រសួងនីមួយៗតាមរយៈ CamDX។ គ្មានព័ត៌មានផ្សេងទៀតត្រូវបានចែករំលែកទេ ហើយអ្នកអាចដកការយល់ព្រមវិញបាននៅក្នុងការកំណត់។", "ScholarLink asks each ministry through CamDX. Nothing else is shared, and you can withdraw your consent in Settings.";
+    ConsentAgree => "យល់ព្រម និងស្នើសុំកំណត់ត្រា", "Agree and fetch my records";
+    RecordsTitle => "កំណត់ត្រារបស់អ្នក", "Your records";
+    RecordsIntro => "យើងកំពុងស្នើសុំពីក្រសួងឥឡូវនេះ។ ជាធម្មតាវាចំណាយពេលតែប៉ុន្មានវិនាទីប៉ុណ្ណោះ។", "We’re asking the ministries now. It usually takes a few seconds.";
+    RecordsWaitingNote => "សេវាក្រសួងមួយមិនទាន់ឆ្លើយតបទេ។ អ្នកនៅតែអាចដាក់ពាក្យបាន។ យើងនឹងព្យាយាមម្តងទៀតដោយស្វ័យប្រវត្តិ ហើយពាក្យសុំរបស់អ្នករង់ចាំដោយសុវត្ថិភាព។", "One ministry service isn’t answering yet. You can still apply: we’ll keep trying automatically, and your application waits safely.";
+    SubmitTitle => "ពិនិត្យ និងដាក់ពាក្យ", "Check and submit";
+    DeclarationTitle => "អំពីគ្រួសាររបស់អ្នក", "About your household";
+    DeclarationLowIncomeHint => "គណៈកម្មការប្រៀបធៀបចម្លើយនេះជាមួយកំណត់ត្រា IDPoor របស់អ្នក។", "The committee compares this with your IDPoor record.";
+    DeclarationStatement => "អ្វីដែលអ្នកចង់ឱ្យគណៈកម្មការដឹង (មិនចាំបាច់)", "Anything you want the committee to know (optional)";
+    SubmitAction => "ដាក់ពាក្យសុំ", "Submit application";
+    SubmitNote => "បន្ទាប់ពីអ្នកដាក់ពាក្យ គណៈកម្មការពិនិត្យកំណត់ត្រាដែលបានផ្ទៀងផ្ទាត់របស់អ្នក។ អ្នកនឹងឃើញរាល់ការផ្លាស់ប្តូរនៅទីនេះ។", "After you submit, the committee reviews your verified records. You’ll see every update here.";
+    StatusSubmittedOn => "បានដាក់ពាក្យនៅថ្ងៃទី {date}", "Submitted on {date}";
+    StatusVerifyingNote => "យើងកំពុងរង់ចាំសេវាក្រសួងមួយ។ អ្នកមិនចាំបាច់ធ្វើអ្វីទេ យើងនឹងព្យាយាមម្តងទៀតដោយស្វ័យប្រវត្តិ។", "We’re waiting on a ministry service. There’s nothing you need to do: we’ll keep trying.";
+    StatusUnderReviewNote => "គណៈកម្មការកំពុងពិនិត្យពាក្យសុំរបស់អ្នក។ អ្នកនឹងឃើញការសម្រេចនៅទីនេះ។", "The committee is reviewing your application. You’ll see the decision here.";
+    DecisionReasonTitle => "ហេតុផលរបស់គណៈកម្មការ", "The committee’s reason";
+    AccessLogTitle => "អ្នកដែលបានមើលទិន្នន័យរបស់ខ្ញុំ", "Who viewed my data";
+    AccessLogIntro => "រាល់ពេលដែល ScholarLink ឬគណៈកម្មការមើលកំណត់ត្រារបស់អ្នក វាបង្ហាញនៅទីនេះ។", "Every time ScholarLink or the committee looks at your records, it shows here.";
+    AccessLogEmptyTitle => "មិនទាន់មាននរណាមើលទិន្នន័យរបស់អ្នកនៅឡើយទេ", "No one has viewed your data yet";
+    AccessLogEmptyBody => "នៅពេល ScholarLink ស្នើសុំកំណត់ត្រាពីក្រសួង ឬអ្នកពិនិត្យបើកពាក្យសុំរបស់អ្នក អ្នកនឹងឃើញវានៅទីនេះ។", "When ScholarLink asks a ministry for a record, or a reviewer opens your application, you’ll see it here.";
+    AccessNoAnswer => "ក្រសួងមិនបានឆ្លើយតបទេ", "The ministry didn’t answer";
+    ConsentsTitle => "ការយល់ព្រមរបស់អ្នក", "Your consents";
+    ConsentsEmpty => "អ្នកមិនទាន់បានផ្តល់ការយល់ព្រមនៅឡើយទេ។", "You haven’t given consent yet.";
+    ConsentInForceUntil => "មានសុពលភាពរហូតដល់ថ្ងៃទី {date}", "In force until {date}";
+    ConsentWithdrawnOn => "បានដកនៅថ្ងៃទី {date}", "Withdrawn on {date}";
+    ConsentWithdraw => "ដកការយល់ព្រម", "Withdraw consent";
+    ConsentWithdrawConfirm => "ScholarLink នឹងឈប់ស្នើសុំកំណត់ត្រាទាំងនេះពីក្រសួង។ កំណត់ត្រាដែលបានទទួលរួចនៅតែភ្ជាប់ជាមួយពាក្យសុំរបស់អ្នក។", "ScholarLink will stop asking the ministries for these records. Records already received stay with your application.";
+    ConsentWithdrawYes => "ដកការយល់ព្រម", "Yes, withdraw";
+    SignedInAs => "បានចូលជា {name}", "Signed in as {name}";
+    SignOut => "ចាកចេញ", "Sign out";
 }
 
 /// The message in `lang`.

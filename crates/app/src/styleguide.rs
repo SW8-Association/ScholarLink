@@ -13,7 +13,7 @@ use crate::components::{
     Badge, Button, ButtonVariant, DecisionBar, EmptyState, ErrorState, FilterChip, FlagNotice,
     LanguageSwitch, OfflineBanner, PriorityBadge, QueueItemSkeleton, QueueRow, RecordRow,
     RecordView, RecordsLive, SelectField, Skeleton, SortHeader, SplitView, StatusBadge, Stepper,
-    TextArea, TextField, Timeline, TimelineItem, Toast, ToastRegion, Tone,
+    TextArea, TextField, Timeline, TimelineItem, Toast, ToastRegion, Tone, record_views,
 };
 use crate::i18n::{bi, tr, use_lang};
 use crate::icons::{Ico, Icon};
@@ -73,17 +73,7 @@ fn Specimen(label: String, #[props(default)] wide: bool, children: Element) -> E
 // ---------------------------------------------------------------- records
 
 fn views(lang: domain::Lang, p: &Persona) -> [(RecordKind, RecordView); 3] {
-    [
-        (
-            RecordKind::IdPoor,
-            RecordView::idpoor(lang, &p.evidence.idpoor, fixtures::TODAY),
-        ),
-        (RecordKind::BacII, RecordView::exam(lang, &p.evidence.exam)),
-        (
-            RecordKind::Enrollment,
-            RecordView::enrollment(lang, &p.evidence.enrollment),
-        ),
-    ]
+    record_views(lang, &p.evidence, fixtures::TODAY)
 }
 
 #[component]

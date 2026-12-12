@@ -69,3 +69,19 @@ Append only. Prefix each entry with `[core]` or `[web]`.
 **Known issues**
 - Firefox sometimes breaks Khmer text before "។". Chrome/Android (the student target) doesn't.
 - `dx` 0.7.12 warns that `dioxus` is 0.7.10 (held back by `rust-version`). Harmless.
+
+## [core] Phase 5: student flow (2026-12-12)
+
+**Done**
+- Student routes: `/` welcome → `/auth/callback` → `/scholarships` → `/scholarships/{id}` → `/applications/{id}/consent` (step 1) → `/records` (step 2, the three Verified Record rows arrive one by one, with a polite live region) → `/submit` (step 3, declaration + optional statement) → `/applications/{id}` (status, decision reason, records, timeline, all live) → `/privacy` (who viewed my data) → `/settings` (language, withdraw consent with confirmation, sign out).
+- Every screen has a loading skeleton, a retryable error, the offline banner (follows `navigator.onLine`), and long-text wrapping. Hub screens have Scholarships · Privacy · Settings tabs; task screens hide them and show the step.
+- Runs today on an in-browser stand-in for the API (see DECISIONS). Checked by clicking through at 390 px (Sophea in Khmer, Vichea in English: the IDPoor timeout shows "retrying" and then recovers) and 1440 px (Dara: IDPoor "not found" reads as a neutral fact). Store tests cover event folding. The Impeccable detector found nothing.
+
+**Next**
+- Integration check with Laptop 2: swap `student/stub.rs` for `api_client` + SSE, and route sign-in through the real CamDigiKey redirect.
+- Phase 7: Android build, harden, polish.
+
+**Known issues**
+- The stand-in keeps state in memory, so a page reload signs the student out.
+- `/impeccable audit` and `/impeccable clarify` haven't been run on the student screens yet.
+- The decided state (approved / waitlisted / not approved with the reason) can't be reached without the committee, so it hasn't been seen on screen yet. It renders through the same `Timeline` and decision-note components.

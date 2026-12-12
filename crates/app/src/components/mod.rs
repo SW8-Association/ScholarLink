@@ -21,7 +21,7 @@ pub use feedback::{
 };
 pub use field::{SelectField, TextArea, TextField};
 pub use lang_switch::LanguageSwitch;
-pub use record::{RecordRow, RecordView, RecordsLive};
+pub use record::{RecordRow, RecordView, RecordsLive, record_views};
 pub use split::SplitView;
 pub use stepper::Stepper;
 pub use table::{QueueRow, SortHeader};

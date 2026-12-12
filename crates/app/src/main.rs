@@ -6,11 +6,11 @@ use domain::{Lang, MsgKey};
 mod components;
 mod i18n;
 mod icons;
+mod student;
 mod styleguide;
 
-use components::{Button, ButtonVariant, LanguageSwitch};
 use i18n::{tr, use_lang};
-use icons::{Ico, Icon};
+use icons::Icon;
 use styleguide::Styleguide;
 
 const TOKENS_CSS: Asset = asset!("/assets/tokens.css");
@@ -22,15 +22,40 @@ const FONT_LATIN_EXT: Asset = asset!("/assets/fonts/KantumruyPro-latin-ext.woff2
 mod route {
     // The router derive emits unreachable code for a catch-all route (dioxus-router 0.7).
     #![allow(unreachable_code)]
-    use super::{Home, NotFound, Root, Styleguide};
+    use super::{NotFound, Root, Styleguide};
+    use crate::student::{
+        AccessLog, ApplicationPage, ConsentStep, RecordsStep, Scholarship, Scholarships, Settings,
+        SignInCallback, StudentShell, SubmitStep, Welcome,
+    };
     use dioxus::prelude::*;
+    use domain::{ApplicationId, ProgramId};
 
     #[derive(Debug, Clone, PartialEq, Routable)]
     #[rustfmt::skip]
     pub enum Route {
         #[layout(Root)]
-            #[route("/")]
-            Home {},
+            #[route("/?:persona")]
+            Welcome { persona: String },
+            #[route("/auth/callback?:persona")]
+            SignInCallback { persona: String },
+            #[layout(StudentShell)]
+                #[route("/scholarships")]
+                Scholarships {},
+                #[route("/scholarships/:id")]
+                Scholarship { id: ProgramId },
+                #[route("/applications/:id/consent")]
+                ConsentStep { id: ApplicationId },
+                #[route("/applications/:id/records")]
+                RecordsStep { id: ApplicationId },
+                #[route("/applications/:id/submit")]
+                SubmitStep { id: ApplicationId },
+                #[route("/applications/:id")]
+                ApplicationPage { id: ApplicationId },
+                #[route("/privacy")]
+                AccessLog {},
+                #[route("/settings")]
+                Settings {},
+            #[end_layout]
             #[route("/styleguide")]
             Styleguide {},
         #[end_layout]
@@ -38,7 +63,7 @@ mod route {
         NotFound { segments: Vec<String> },
     }
 }
-use route::Route;
+pub use route::Route;
 
 fn main() {
     dioxus::launch(App);
@@ -85,37 +110,13 @@ fn App() -> Element {
 #[component]
 fn Root() -> Element {
     let lang = use_lang();
+    student::use_online_watch();
     use_effect(move || {
         let tag = lang().tag();
         document::eval(&format!("document.documentElement.lang = '{tag}';"));
     });
     rsx! {
         div { lang: lang().tag(), Outlet::<Route> {} }
-    }
-}
-
-/// Placeholder until Phase 5 (student flow).
-#[component]
-fn Home() -> Element {
-    let lang = use_lang()();
-    rsx! {
-        div { class: "student-page",
-            header { class: "shell-bar",
-                span { class: "shell-brand", Ico { icon: Icon::ShieldCheck } {tr(lang, MsgKey::AppName)} }
-                LanguageSwitch {}
-            }
-            main { class: "student-main stack", id: "main",
-                h1 { style: "font-size: var(--text-2xl)", {tr(lang, MsgKey::AppTagline)} }
-                Link { to: Route::Styleguide {}, "/styleguide" }
-            }
-            div { class: "action-bar",
-                div { class: "action-bar-inner",
-                    Button { variant: ButtonVariant::Primary, block: true, disabled: true, icon: Icon::ShieldCheck,
-                        {tr(lang, MsgKey::SignInWithCamDigiKey)}
-                    }
-                }
-            }
-        }
     }
 }
 
@@ -129,7 +130,7 @@ fn NotFound(segments: Vec<String>) -> Element {
                 icon: Icon::SearchX,
                 title: tr(lang, MsgKey::ErrorNotFound).to_owned(),
                 body: String::new(),
-                Link { to: Route::Home {}, {tr(lang, MsgKey::UiBack)} }
+                Link { to: Route::Welcome { persona: String::new() }, {tr(lang, MsgKey::UiBack)} }
             }
         }
     }
