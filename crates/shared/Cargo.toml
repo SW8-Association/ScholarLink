@@ -9,6 +9,13 @@ publish.workspace = true
 
 [dependencies]
 domain.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+domain = { workspace = true, features = ["fixtures"] }
+uuid.workspace = true
 
 [lints]
 workspace = true

@@ -56,3 +56,21 @@ Decision:
 - **Domain impact (Phase 1):** `IdPoorRecord.level` is `Option<PovertyLevel>`, because the sandbox gives no level. `ExamResult.subjects` may be empty. Eligibility rules treat "IDPoor valid, level unknown" as a pass with a standard priority band.
 - **Secrets:** the token is only in the git-ignored `.env` (`CAMDX_SANDBOX_TOKEN`); `.env.example` has an empty placeholder. Never log it.
 - `https://data.mef.gov.kh/` (MEF open data portal) has no education or poverty data. At most it's useful for province, district and commune reference lists later. Not used for now.
+
+## [core] 2026-12-12: Phase 1 contracts (domain and shared). Now frozen.
+
+These refine the illustrative domain model in CLAUDE.md. Any later change to them needs its own PR and an entry here.
+
+- **`Lookup<T>` has a fourth state, `Pending { source }`**, so the Verified Record row's four states (pending, verified, not found, unavailable) come straight from the type. `retry_after: Option<Duration>` became `retry_after_secs: Option<u32>` (plain JSON, no duration encoding).
+- **`SourceRef { record, ministry, service: String }`.** `service` is the X-Road service id (`CAMDX-DEV/GOV/MOP/IDPOOR/household-status`), or the sandbox resource when `CAMDX_MODE=sandbox`.
+- **IDPoor shape follows the official sandbox:** `IdPoorStatus = eligible | pending | not_eligible | expired`, `level: Option<PovertyLevel>`, `assessed_on: Option<Date>`, `valid_until: Date`. An eligible record past `valid_until` counts as expired.
+- **`evaluate(program, declaration, evidence, today)`** takes the student's `Declaration` too: Dara's flag compares the claim ("low-income household") with the evidence. Rules: `idpoor_status` (only for low-income-targeted programmes), `bacii_minimum_grade`, `enrollment_active`. Outcomes are `pass | fail | missing | needs_human`; "not found in IDPoor" and "expired" are `needs_human`, never `fail`. Priority comes from IDPoor alone: `high` (Level 1), `medium` (Level 2 or no level), `standard`, `undetermined`.
+- **State machine:** verification for the student happens in **Draft** (`POST /verify` fetches and streams records without changing status), so the student sees their records before submitting. After submit, the worker drives `submitted → verifying → under_review` and stays in `verifying` (event `verification_retry_scheduled`) while a service is unavailable. A `waitlisted` application can still be approved or rejected. Reasons are required for `decide` and `request_info`: trimmed, 1–2000 characters. Withdraw is allowed from any non-terminal status. Non-transition facts (`created`, `consent_granted`, `consent_revoked`, `record_resolved`) are events too, so the timeline is complete.
+- **Roles:** `student`, `reviewer`, `chair`, `officer` (stretch, acts for the student), `system`. The domain checks the role only; the api checks ownership (a student acts on their own application only).
+- **Routes added** to section 6 (additive): `GET /programs/{id}`, `GET /applications` (mine), `POST /applications/{id}/info` (stretch), `POST /applications/{id}/withdraw`. The decision body is `{ action: approve|waitlist|reject|request_info, reason, expected_version? }`.
+- **Wire naming:** `snake_case` everywhere; IDPoor and BacII are always `idpoor` and `bacii` (never `id_poor` or `bac_i_i`).
+- **Errors:** `ApiError { code, message_key, details? }`, with one HTTP status per code (see `docs/API.md`). Missing or inactive consent is `428 Precondition Required`; illegal transitions, conflicts and duplicates are `409`.
+- **i18n:** one `messages!` table, where each row is `Key => "km", "en";`, so a missing translation is a compile error. Tests check that placeholders match across languages, that Khmer strings contain Khmer script, and the dignity rules ("poor student" and "very poor" never appear). The `rejected` status shows as "Not approved" / "មិនបានអនុម័ត". Adding a `MsgKey` is not a contract change.
+- **`domain` feature `fixtures`:** the seeded programme and the 5 personas as Rust values, for tests in other crates. `seed/personas.json` (Phase 2) must match them.
+- **Dev dependency `proptest`** (domain): random command sequences for the state machine.
+- **`clippy.toml`:** `allow-unwrap-in-tests` and `allow-expect-in-tests`, matching the rule "no unwrap outside tests and main setup".
