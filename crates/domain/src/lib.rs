@@ -23,7 +23,9 @@ pub use eligibility::{
     Check, CheckOutcome, Evaluation, Flag, FlagKind, FlagSeverity, PriorityBand, RuleId, evaluate,
 };
 pub use i18n::{Lang, MsgKey, format_date, format_date_time, format_time, t, tf};
-pub use ids::{AccessLogId, ApplicationId, ConsentId, DecisionId, EventId, ProgramId, UserId};
+pub use ids::{
+    AccessLogId, ApplicationId, ConsentId, DecisionId, EventId, PersonalId, ProgramId, UserId,
+};
 pub use program::{Criteria, Declaration, ScholarshipProgram};
 pub use records::{
     BacIIGrade, Enrollment, EnrollmentStatus, Evidence, ExamResult, IdPoorRecord, IdPoorStatus,

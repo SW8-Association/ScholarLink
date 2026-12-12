@@ -33,3 +33,21 @@ Append only. Prefix each entry with `[core]` or `[web]`.
 **Next**
 - Laptop 1: Phase 2 (mock-camdx with personas.json, the camdx and identity crates, the CamDX sandbox adapter).
 - Laptop 2: W1/W2 (API) from `docs/TEAMMATE_WEB_PROMPT.md`.
+
+## [core] Phase 2: simulated CamDX and CamDigiKey (2026-12-12)
+
+**Done**
+- `seed/personas.json`: the programme, 5 personas (records, declarations, Vichea's failure rule, the sandbox mapping), and 2 committee users. A test checks that it matches `domain::fixtures`.
+- `crates/mock-camdx` (port 3001): X-Road-style services `/r1/CAMDX-DEV/GOV/{MOP/IDPOOR/household-status, MOEYS/EXAM/bacii-result, MOEYS/HEI/enrollment}` that require `X-Road-Client` (401) and `X-ScholarLink-Consent` (403), return `X-Road-Id`/`X-Road-Request-Id`/`X-Road-Service`, add 300–1200 ms latency, and inject failures (persona rules, `?fail=`, admin on/off switches). A simulated CamDigiKey: the authorize page (Khmer/English persona picker, clearly labelled a simulation), approve/deny, and a token endpoint with a signed id_token and single-use codes. Admin reset for reruns.
+- `crates/camdx`: the `DataExchange` port, `XRoadRestClient` (status → `Lookup` mapping), and `SandboxClient` for the official CamDX sandbox (the live test passes with the token).
+- `crates/identity`: the `IdentityProvider` port, `CamDigiKeyClient`, and id_token signing and verification.
+- Tests: 22 in mock-camdx (each persona end to end through the real client with the expected evaluation, Vichea timing out twice then recovering, outage and recovery, every X-Road header rule, query-flag failures, the whole sign-in flow, single-use codes, nonce and signature checks, rejected redirects, HTML escaping), 10 in camdx (+1 live, ignored), 4 in identity, 36 in domain.
+- The authorize page was checked at 390 px and 1440 px in both languages. The persona rows were reworked on mobile so the action sits next to the name.
+
+**Next**
+- Laptop 1: Phase 4 (student flow in the app), after W1/W2 land.
+- The api (Phase 3) wires `XRoadRestClient` / `SandboxClient` and `CamDigiKeyClient` by `CAMDX_MODE` / `IDENTITY_MODE`, and reuses `mock_camdx::seed` for `just seed`.
+
+**Known issues**
+- Impeccable `shot` needs Chromium, which isn't installed on this laptop. Screenshots were taken with headless Firefox instead.
+- Only Sophea maps to a sandbox person; in `CAMDX_MODE=sandbox` the other personas come back as not found.
