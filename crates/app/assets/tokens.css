@@ -2,56 +2,60 @@
  * ScholarLink design tokens. Shared by the student and committee surfaces.
  * Change by agreement only (see docs/TEAMMATE_WEB_PROMPT.md ownership map).
  *
- * Contrast (WCAG 2.2, checked): ink on paper 14.4:1 · ink-2 6.8:1 · ink-3 5.0:1 on paper,
- * 4.6:1 on sunk · orange-text 5.0:1 on paper, 4.9:1 on its wash · ink on orange 5.9:1 ·
- * green 5.9:1 · red 6.4:1 · slate 6.5:1 on paper · input border 3.3:1 on paper.
- * White on orange FAILS: never put white text on --orange.
+ * Palette: navy + royal blue on a clean cool canvas (owner decision, 2026-12-12).
+ * Contrast (WCAG 2.2, measured): ink on canvas 14.9:1 · ink-2 7.0:1 · ink-3 4.7:1 on canvas,
+ * 5.1:1 on white · white on primary 6.0:1 · primary text 5.6:1 on canvas · attention text
+ * 6.2:1 on its wash · success 5.8:1 · danger 5.8:1 · info 7.8:1 · input border 3.0:1 on white.
  */
 :root {
   color-scheme: light;
 
-  /* ---- Colour: brand ---- */
-  --ink: #13213f;            /* text, shell, focus ring */
+  /* ---- Colour: neutrals ---- */
+  --ink: #13213f;            /* navy: text, shell */
   --ink-2: #4a5470;          /* secondary text */
-  --ink-3: #5c6377;          /* tertiary text, captions */
-  --paper: #f5f3ee;          /* page ground */
-  --surface: #fffdf9;        /* working surfaces: rows, inputs, panels */
-  --surface-sunk: #ece8df;   /* second neutral layer: list pane, table header, skeletons */
-  --line: #ddd7cb;           /* hairlines and dividers */
-  --line-strong: #c4bcad;    /* row borders on hover, dashed placeholders */
-  --line-input: #8c8575;     /* form-control borders (3:1 on paper) */
+  --ink-3: #646e8a;          /* tertiary text, captions */
+  --canvas: #f5f7fb;         /* page ground: clean, cool */
+  --surface: #ffffff;        /* working surfaces: rows, inputs, panels */
+  --surface-sunk: #eef1f6;   /* second neutral layer: list pane, table header, skeletons */
+  --line: #e2e6ee;           /* hairlines and dividers */
+  --line-strong: #c9d0dd;    /* row borders on hover, dashed placeholders */
+  --line-input: #8c95ab;     /* form-control borders (3:1 on white) */
 
-  /* Signal orange: the primary action and attention states only. */
-  --orange: #e8833a;         /* primary button fill (navy text on it) */
-  --orange-hover: #f0904a;
-  --orange-active: #dd7631;
-  --orange-text: #a84e0b;    /* orange text on light grounds */
-  --orange-wash: #fcefe3;    /* attention tint */
-  --orange-line: #eab48a;
+  /* Royal blue: the primary action, links, focus, selection and progress. */
+  --primary: #3159d6;        /* primary button fill (white text on it) */
+  --primary-hover: #2a4fc8;
+  --primary-active: #2448b8;
+  --primary-text: #2a4fc8;   /* links and blue text on light grounds */
+  --primary-wash: #eef2fd;   /* selected / current tint */
+  --primary-line: #c3d0f7;
+  --primary-on-shell: #8fa9ff; /* royal accent on navy */
 
   /* ---- Colour: state (always paired with an icon and text) ---- */
+  --attention-text: #8a4b08; /* flags, needs a reviewer's eye: amber, never brand */
+  --attention-wash: #fdf3e3;
+  --attention-line: #f0cf9c;
   --success-text: #1d6b43;
-  --success-wash: #e5f1e8;
-  --success-line: #a9d1b5;
-  --danger-text: #a1302a;
-  --danger-wash: #f9e6e3;
-  --danger-line: #e2aca6;
-  --info-text: #34588a;      /* retrying, in progress */
-  --info-wash: #e8eef6;
-  --info-line: #b4c6de;
+  --success-wash: #eaf5ee;
+  --success-line: #b0d8bf;
+  --danger-text: #a8332a;
+  --danger-wash: #fbecea;
+  --danger-line: #eab3ac;
+  --info-text: #2f4a7a;      /* retrying, in progress */
+  --info-wash: #edf1f8;
+  --info-line: #c2cfe3;
 
   /* ---- Colour: shell (navy header / committee rail) ---- */
   --shell: var(--ink);
-  --shell-text: #f5f3ee;
-  --shell-text-2: #b9c1d4;
-  --shell-line: #2a3756;
-  --shell-hover: #1d2c4f;
+  --shell-text: #ffffff;
+  --shell-text-2: #b7c0d6;
+  --shell-line: #2a3a62;
+  --shell-hover: #1c2c52;
 
-  --focus-ring: var(--ink);
-  --focus-ring-on-shell: var(--orange);
-  --selection: #f6d3b5;
-  --select-wash: #e6e9f0;    /* selected row: an ink tint, never orange */
-  --row-hover: #fbf8f2;      /* table/queue row hover */
+  --focus-ring: var(--primary);
+  --focus-ring-on-shell: var(--primary-on-shell);
+  --selection: #d6e0fb;
+  --select-wash: var(--primary-wash); /* selected row */
+  --row-hover: #f8f9fc;      /* table/queue row hover */
   --surface-raised: #ffffff; /* secondary button hover */
   --toast-success: #8fd3a8;  /* icon tints on the navy toast */
   --toast-danger: #f2a59e;
@@ -101,12 +105,12 @@
   /* ---- Radius (modest; no giant rounding) ---- */
   --radius-xs: 4px;
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
 
   /* ---- Elevation (minimal: toasts and sticky bars only) ---- */
-  --shadow-sticky: 0 -1px 0 var(--line), 0 -8px 20px -12px rgb(19 33 63 / 0.18);
+  --shadow-sticky: 0 -1px 0 var(--line), 0 -10px 24px -14px rgb(19 33 63 / 0.16);
   --shadow-float: 0 10px 28px -10px rgb(19 33 63 / 0.32), 0 2px 6px -2px rgb(19 33 63 / 0.12);
 
   /* ---- Motion ---- */
