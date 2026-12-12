@@ -13,8 +13,8 @@ use domain::{
     UserId,
 };
 use shared::{
-    AccessAction, AccessLogEntry, ApiError, ApplicationDto, ErrorCode, Me, ProgramSummary,
-    RecordLookup, ServerEvent, TimelineEntry,
+    AccessAction, AccessLogEntry, ApiError, ApplicationDto, ErrorCode, GrantConsentRequest, Me,
+    ProgramSummary, RecordLookup, ServerEvent, TimelineEntry,
 };
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -24,7 +24,7 @@ use super::store::STORE;
 static PERSONA: GlobalSignal<Option<Persona>> = Signal::global(|| None);
 static SEQ: GlobalSignal<u128> = Signal::global(|| 0);
 
-fn next_uuid() -> Uuid {
+pub(super) fn next_uuid() -> Uuid {
     *SEQ.write() += 1;
     Uuid::from_u128(0x0193_b8f4_5000_7000_8000_0000_0000_0000 + *SEQ.peek())
 }
@@ -204,34 +204,57 @@ pub async fn create_application(program_id: ProgramId) -> Result<ApplicationId, 
 
 /// `POST /applications/{id}/consent`, then `POST /applications/{id}/verify`:
 /// the records arrive one by one as `RecordResolved` events.
-pub async fn consent_and_verify(id: ApplicationId) -> Result<(), ApiError> {
+pub async fn consent_and_verify(
+    id: ApplicationId,
+    request: GrantConsentRequest,
+) -> Result<(), ApiError> {
     let me = me()?;
     sleep(400).await;
     let program = fixtures::moeys_program();
+    if !program
+        .required_records
+        .iter()
+        .all(|kind| request.records.contains(kind))
+    {
+        return Err(err(ErrorCode::ConsentRequired));
+    }
     let expires_at = program
         .consent_valid_until
         .with_time(time::macros::time!(23:59:59))
         .assume_offset(domain::i18n::ICT);
-    {
+    let consent_id = {
         let mut store = STORE.write();
         let app = store
             .application_mut(id)
             .ok_or_else(|| err(ErrorCode::NotFound))?;
+        if app.status != ApplicationStatus::Draft {
+            return Err(err(ErrorCode::TransitionNotAllowed));
+        }
+        let granted_at = now();
+        if app
+            .consent
+            .as_ref()
+            .is_some_and(|consent| consent.is_active(granted_at))
+        {
+            return Ok(());
+        }
+        let consent_id = ConsentId(next_uuid());
         app.consent = Some(Consent {
-            id: ConsentId(next_uuid()),
+            id: consent_id,
             application_id: id,
             student_id: me.id,
             records: program.required_records.clone(),
             purpose: Purpose::ScholarshipApplication {
                 program_id: program.id,
             },
-            granted_at: now(),
+            granted_at,
             expires_at,
             revoked_at: None,
             channel: ConsentChannel::SelfService,
         });
         app.evidence = Evidence::pending();
-    }
+        consent_id
+    };
     push_fact(
         id,
         EventKind::ConsentGranted {
@@ -239,7 +262,7 @@ pub async fn consent_and_verify(id: ApplicationId) -> Result<(), ApiError> {
         },
         Role::Student,
     );
-    spawn_forever(fetch_records(id));
+    spawn_forever(fetch_records(id, consent_id));
     Ok(())
 }
 
@@ -284,16 +307,15 @@ fn answer(record: RecordKind, retry: bool) -> Option<RecordLookup> {
     })
 }
 
-fn consent_active(id: ApplicationId) -> Option<ConsentId> {
+fn consent_active(id: ApplicationId, consent_id: ConsentId) -> bool {
     let store = STORE.peek();
-    let consent = store.application(id)?.consent.as_ref()?;
-    consent.is_active(now()).then_some(consent.id)
+    store
+        .application(id)
+        .and_then(|app| app.consent.as_ref())
+        .is_some_and(|consent| consent.id == consent_id && consent.is_active(now()))
 }
 
-fn resolve(id: ApplicationId, result: RecordLookup) {
-    let Some(consent_id) = consent_active(id) else {
-        return;
-    };
+fn resolve(id: ApplicationId, consent_id: ConsentId, result: RecordLookup) {
     let record = result.record();
     let outcome = result.state();
     let xroad_id = match &result {
@@ -330,15 +352,18 @@ fn resolve(id: ApplicationId, result: RecordLookup) {
     }
 }
 
-async fn fetch_records(id: ApplicationId) {
+async fn fetch_records(id: ApplicationId, consent_id: ConsentId) {
     for (record, delay) in [
         (RecordKind::IdPoor, 900),
         (RecordKind::BacII, 700),
         (RecordKind::Enrollment, 800),
     ] {
         sleep(delay).await;
+        if !consent_active(id, consent_id) {
+            return;
+        }
         if let Some(result) = answer(record, false) {
-            resolve(id, result);
+            resolve(id, consent_id, result);
         }
     }
     // A ministry service was down: retry when it said to, then hand over.
@@ -354,11 +379,11 @@ async fn fetch_records(id: ApplicationId) {
             });
         let Some(secs) = retry else { break };
         sleep(secs * 1000).await;
-        if consent_active(id).is_none() {
+        if !consent_active(id, consent_id) {
             return;
         }
         if let Some(result) = answer(RecordKind::IdPoor, true) {
-            resolve(id, result);
+            resolve(id, consent_id, result);
         }
     }
     settle(id);
@@ -393,11 +418,33 @@ pub async fn submit(id: ApplicationId, declaration: Declaration) -> Result<(), A
         let app = store
             .application_mut(id)
             .ok_or_else(|| err(ErrorCode::NotFound))?;
+        let actor = Actor::Student(me.id);
+        let (status, event) = domain::transition(app.status, &Command::Submit, &actor)?;
+        let at = now();
+        if !app
+            .consent
+            .as_ref()
+            .is_some_and(|consent| consent.is_active(at))
+        {
+            return Err(err(ErrorCode::ConsentRequired));
+        }
         app.declaration = declaration;
-        app.submitted_at = Some(now());
+        app.submitted_at = Some(at);
         app.version += 1;
+        let entry = TimelineEntry {
+            id: EventId(next_uuid()),
+            at,
+            kind: event.kind,
+            from: event.from,
+            to: status,
+            actor_role: actor.role(),
+        };
+        store.apply(ServerEvent::StatusChanged {
+            application_id: id,
+            status,
+            entry,
+        });
     }
-    step(id, &Command::Submit, &Actor::Student(me.id))?;
     spawn_forever(async move {
         sleep(900).await;
         if step(id, &Command::BeginVerification, &Actor::System).is_ok() {

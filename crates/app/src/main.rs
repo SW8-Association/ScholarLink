@@ -3,6 +3,7 @@
 use dioxus::prelude::*;
 use domain::{Lang, MsgKey};
 
+mod committee;
 mod components;
 mod i18n;
 mod icons;
@@ -15,6 +16,7 @@ use styleguide::Styleguide;
 
 const TOKENS_CSS: Asset = asset!("/assets/tokens.css");
 const MAIN_CSS: Asset = asset!("/assets/main.css");
+const COMMITTEE_CSS: Asset = asset!("/assets/committee.css");
 const FONT_KHMER: Asset = asset!("/assets/fonts/KantumruyPro-khmer.woff2");
 const FONT_LATIN: Asset = asset!("/assets/fonts/KantumruyPro-latin.woff2");
 const FONT_LATIN_EXT: Asset = asset!("/assets/fonts/KantumruyPro-latin-ext.woff2");
@@ -23,6 +25,7 @@ mod route {
     // The router derive emits unreachable code for a catch-all route (dioxus-router 0.7).
     #![allow(unreachable_code)]
     use super::{NotFound, Root, Styleguide};
+    use crate::committee::Committee;
     use crate::student::{
         AccessLog, ApplicationPage, ConsentStep, RecordsStep, Scholarship, Scholarships, Settings,
         SignInCallback, StudentShell, SubmitStep, Welcome,
@@ -56,6 +59,8 @@ mod route {
                 #[route("/settings")]
                 Settings {},
             #[end_layout]
+            #[route("/committee")]
+            Committee {},
             #[route("/styleguide")]
             Styleguide {},
         #[end_layout]
@@ -74,8 +79,7 @@ fn main() {
 fn font_faces() -> String {
     let face = |src: &Asset, range: &str| {
         format!(
-            "@font-face{{font-family:\"Kantumruy Pro\";font-style:normal;font-weight:300 700;\
-             font-display:swap;src:url(\"{src}\") format(\"woff2\");unicode-range:{range};}}"
+            r#"@font-face{{font-family:"Kantumruy Pro";font-style:normal;font-weight:300 700;font-display:swap;src:url("{src}") format("woff2");unicode-range:{range};}}"#
         )
     };
     [
@@ -101,6 +105,7 @@ fn App() -> Element {
         document::Style { "{faces}" }
         document::Stylesheet { href: TOKENS_CSS }
         document::Stylesheet { href: MAIN_CSS }
+        document::Stylesheet { href: COMMITTEE_CSS }
         document::Meta { name: "theme-color", content: "#13213f" }
         Router::<Route> {}
     }

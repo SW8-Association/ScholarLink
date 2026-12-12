@@ -74,7 +74,12 @@ fn ProgramItem(p: ProgramSummary) -> Element {
 pub(super) fn resume_route(id: domain::ApplicationId) -> Route {
     let store = STORE.peek();
     match store.application(id) {
-        Some(a) if a.status == ApplicationStatus::Draft && a.consent.is_none() => {
+        Some(a)
+            if a.status == ApplicationStatus::Draft
+                && a.consent
+                    .as_ref()
+                    .is_none_or(|consent| !consent.is_active(stub::now())) =>
+        {
             Route::ConsentStep { id }
         }
         Some(a) if a.status == ApplicationStatus::Draft => Route::RecordsStep { id },
