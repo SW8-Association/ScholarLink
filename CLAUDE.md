@@ -156,7 +156,7 @@ Rules: typed error body `{code, message_key, details}`; role-based authorization
 Use the installed **Impeccable** skill for all UI work (`/impeccable …`). Both surfaces are **Operate mode**: precision, restraint, scanability. Craft shows in typography, spacing, states and copy, not in decoration.
 
 **Pinned brand (from our pitch deck; the brief wins):**
-- Ink navy `#13213F` · warm paper `#F5F3EE` · signal orange `#E8833A` (with a darker orange for text on light backgrounds that meets WCAG AA). Orange is reserved for the **primary action and attention states**, never decoration.
+- **Updated 2026-12-12 (product owner): navy + royal blue, clean.** Ink navy `#13213F` (shell, text) · royal blue `#3159D6` (primary action, links, focus, selection, progress; white text on it, 6.0:1) · clean cool canvas `#F5F7FB` with white surfaces. Royal blue is never decoration. Attention states (flags) use amber `#8A4B08` on `#FDF3E3`, always with an icon and words. The logo will be supplied later; the header keeps one brand-mark slot for it. Tokens live in `app/assets/tokens.css`.
 - Status colours always pair with text and an icon, never colour alone.
 - Typography: **Khmer-first.** Use **Kantumruy Pro** (Khmer + Latin) for the UI. Khmer text needs line-height ≥ 1.6, no letter-spacing, and no all-caps styling. Use tabular figures for dates and numbers. Check that Khmer subscript consonants (coeng) never clip in buttons or chips.
 

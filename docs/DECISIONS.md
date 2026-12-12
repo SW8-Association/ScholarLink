@@ -112,3 +112,10 @@ These refine the illustrative domain model in CLAUDE.md. Any later change to the
 - **New deps (app):** the `time` `wasm-bindgen` feature (`OffsetDateTime::now_utc` on wasm32; `js-sys` was already in the tree), and `uuid` (stand-in ids; already a workspace dependency). Timers in the stand-in use `document::eval` + `setTimeout`, which works on web and in the mobile webview without another crate.
 - **New `MsgKey`s** (additive): welcome, navigation, programme detail, consent, records, submit, status notes, access log, settings and consent withdrawal.
 - `record_views()` moved from the styleguide to `components::record`, so the screens and the styleguide share it.
+
+## [core] 2026-12-12: Brand palette moves to navy + royal blue
+
+- **Owner decision:** the product owner asked for navy blue and royal blue, "clean, premium, not AI slop". This replaces the orange signal colour and the warm paper from the pitch deck. CLAUDE.md §7 is updated to match.
+- **Roles:** navy `#13213F` stays for the shell and text. Royal blue `#3159D6` is the primary action, links, focus ring, selection and progress, with white text on it (6.0:1). Hover and active states get darker. The canvas becomes a cool off-white `#F5F7FB` with pure white surfaces and cool hairlines. Attention states (flags, a record that needs a reviewer's eye) move to amber `#8A4B08` on `#FDF3E3`, always with an icon and words, so attention never looks like the brand colour.
+- **Token names are now semantic** (`--primary*`, `--attention-*`, `--canvas`) instead of colour names (`--orange*`, `--paper`). Radii go up one step (md 12 px, lg 16 px) for a softer, cleaner surface. All pairs were measured; the numbers are in the `tokens.css` header.
+- **Shared-file change:** `tokens.css` and CLAUDE.md are shared, so this ships as its own small PR, merged before the student design rework that builds on it. Laptop 2: use `--primary`, `--attention-*` and `--canvas`; the old `--orange*` and `--paper` names no longer exist.
