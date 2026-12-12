@@ -1,0 +1,196 @@
+{
+  "_about": "Demo fixtures for the CamDX Hackathon. Fictional people and fictional ID numbers. Mirrors crates/domain/src/fixtures.rs; the test crates/mock-camdx/tests/seed.rs keeps them in sync. The committee passwords are for the .test demo accounts only.",
+  "programs": [
+    {
+      "id": "0193b8f4-0000-7000-8000-000000000001",
+      "code": "MOEYS-2027",
+      "name": { "km": "អាហារូបករណ៍ថ្នាក់ឧត្តមសិក្សា ឆ្នាំ ២០២៧", "en": "Higher Education Scholarship 2027" },
+      "provider": { "km": "ក្រសួងអប់រំ យុវជន និងកីឡា", "en": "Ministry of Education, Youth and Sport" },
+      "summary": {
+        "km": "សម្រាប់និស្សិតឆ្នាំទី១ មកពីគ្រួសារមានចំណូលទាប ដែលប្រឡងជាប់បាក់ឌុបនិទ្ទេស C ឬខ្ពស់ជាងនេះ។",
+        "en": "For first-year students from low-income families who passed the BacII with grade C or better."
+      },
+      "deadline": "2027-01-31",
+      "seats": 120,
+      "required_records": ["idpoor", "bacii", "enrollment"],
+      "criteria": { "low_income_targeted": true, "min_bacii_grade": "C", "require_active_enrollment": true },
+      "consent_valid_until": "2027-03-31"
+    }
+  ],
+  "personas": [
+    {
+      "key": "sophea",
+      "scenario": { "km": "កំណត់ត្រាទាំងអស់ត្រឹមត្រូវ អាទិភាពខ្ពស់", "en": "All checks pass, high priority" },
+      "sub": "cdk-0001-sophea",
+      "personal_id": "120845123",
+      "sandbox_person_id": "PERSON-0048",
+      "name": { "km": "ចាន់ សុភា", "en": "Chan Sophea" },
+      "dob": "2008-04-14",
+      "gender": "female",
+      "province": { "km": "ព្រះវិហារ", "en": "Preah Vihear" },
+      "declaration": { "low_income_household": true },
+      "records": {
+        "idpoor": { "household_id": "HH-0001", "status": "eligible", "level": "level1", "assessed_on": "2025-03-15", "valid_until": "2027-06-30" },
+        "bacii": {
+          "exam_year": 2026,
+          "candidate_number": "PVH-2026-004512",
+          "grade": "B",
+          "subjects": [
+            { "subject": { "km": "គណិតវិទ្យា", "en": "Mathematics" }, "grade": "B" },
+            { "subject": { "km": "អក្សរសាស្ត្រខ្មែរ", "en": "Khmer literature" }, "grade": "B" }
+          ]
+        },
+        "enrollment": {
+          "institution": { "km": "វិទ្យាស្ថានសេតិក", "en": "SETEC Institute" },
+          "programme": { "km": "វិទ្យាសាស្ត្រកុំព្យូទ័រ", "en": "Computer Science" },
+          "year_of_study": 1,
+          "status": "active",
+          "academic_year": "2026-2027"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "key": "dara",
+      "scenario": { "km": "បានប្រកាសចំណូលទាប ប៉ុន្តែមិនមានក្នុង IDPoor", "en": "Declared low income, not in IDPoor" },
+      "sub": "cdk-0002-dara",
+      "personal_id": "010233456",
+      "sandbox_person_id": null,
+      "name": { "km": "លឹម តារា", "en": "Lim Dara" },
+      "dob": "2008-01-20",
+      "gender": "male",
+      "province": { "km": "ភ្នំពេញ", "en": "Phnom Penh" },
+      "declaration": { "low_income_household": true },
+      "records": {
+        "idpoor": null,
+        "bacii": {
+          "exam_year": 2026,
+          "candidate_number": "PNP-2026-018833",
+          "grade": "A",
+          "subjects": [
+            { "subject": { "km": "គណិតវិទ្យា", "en": "Mathematics" }, "grade": "A" },
+            { "subject": { "km": "អក្សរសាស្ត្រខ្មែរ", "en": "Khmer literature" }, "grade": "B" }
+          ]
+        },
+        "enrollment": {
+          "institution": { "km": "វិទ្យាស្ថានសេតិក", "en": "SETEC Institute" },
+          "programme": { "km": "វិទ្យាសាស្ត្រកុំព្យូទ័រ", "en": "Computer Science" },
+          "year_of_study": 1,
+          "status": "active",
+          "academic_year": "2026-2027"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "key": "bopha",
+      "scenario": { "km": "ប័ណ្ណ IDPoor ផុតសុពលភាព", "en": "IDPoor card expired" },
+      "sub": "cdk-0003-bopha",
+      "personal_id": "070512789",
+      "sandbox_person_id": null,
+      "name": { "km": "សុខ បុប្ផា", "en": "Sok Bopha" },
+      "dob": "2007-11-02",
+      "gender": "female",
+      "province": { "km": "កំពត", "en": "Kampot" },
+      "declaration": { "low_income_household": true },
+      "records": {
+        "idpoor": { "household_id": "HH-0003", "status": "expired", "level": "level2", "assessed_on": "2025-03-15", "valid_until": "2026-08-31" },
+        "bacii": {
+          "exam_year": 2026,
+          "candidate_number": "KPT-2026-007741",
+          "grade": "C",
+          "subjects": [
+            { "subject": { "km": "គណិតវិទ្យា", "en": "Mathematics" }, "grade": "C" },
+            { "subject": { "km": "អក្សរសាស្ត្រខ្មែរ", "en": "Khmer literature" }, "grade": "B" }
+          ]
+        },
+        "enrollment": {
+          "institution": { "km": "វិទ្យាស្ថានសេតិក", "en": "SETEC Institute" },
+          "programme": { "km": "វិទ្យាសាស្ត្រកុំព្យូទ័រ", "en": "Computer Science" },
+          "year_of_study": 1,
+          "status": "active",
+          "academic_year": "2026-2027"
+        }
+      },
+      "failures": {}
+    },
+    {
+      "key": "vichea",
+      "scenario": { "km": "សេវា IDPoor ឆ្លើយយឺត រួចដំណើរការវិញ", "en": "IDPoor service times out, then recovers" },
+      "sub": "cdk-0004-vichea",
+      "personal_id": "160398234",
+      "sandbox_person_id": null,
+      "name": { "km": "រ៉ា វិជ្ជា", "en": "Ra Vichea" },
+      "dob": "2008-06-30",
+      "gender": "male",
+      "province": { "km": "រតនគិរី", "en": "Ratanakiri" },
+      "declaration": { "low_income_household": true },
+      "records": {
+        "idpoor": { "household_id": "HH-0004", "status": "eligible", "level": "level2", "assessed_on": "2025-03-15", "valid_until": "2027-09-30" },
+        "bacii": {
+          "exam_year": 2026,
+          "candidate_number": "RTK-2026-002209",
+          "grade": "B",
+          "subjects": [
+            { "subject": { "km": "គណិតវិទ្យា", "en": "Mathematics" }, "grade": "B" },
+            { "subject": { "km": "អក្សរសាស្ត្រខ្មែរ", "en": "Khmer literature" }, "grade": "B" }
+          ]
+        },
+        "enrollment": {
+          "institution": { "km": "វិទ្យាស្ថានសេតិក", "en": "SETEC Institute" },
+          "programme": { "km": "វិទ្យាសាស្ត្រកុំព្យូទ័រ", "en": "Computer Science" },
+          "year_of_study": 1,
+          "status": "active",
+          "academic_year": "2026-2027"
+        }
+      },
+      "failures": { "idpoor": { "mode": "timeout", "times": 2 } }
+    },
+    {
+      "key": "sokha",
+      "scenario": { "km": "ការសិក្សាត្រូវបានពន្យារ", "en": "Enrollment deferred" },
+      "sub": "cdk-0005-sokha",
+      "personal_id": "170622567",
+      "sandbox_person_id": null,
+      "name": { "km": "ហេង សុខា", "en": "Heng Sokha" },
+      "dob": "2008-02-11",
+      "gender": "female",
+      "province": { "km": "សៀមរាប", "en": "Siem Reap" },
+      "declaration": { "low_income_household": true },
+      "records": {
+        "idpoor": { "household_id": "HH-0005", "status": "eligible", "level": "level1", "assessed_on": "2025-03-15", "valid_until": "2027-05-31" },
+        "bacii": {
+          "exam_year": 2026,
+          "candidate_number": "SRP-2026-011907",
+          "grade": "B",
+          "subjects": [
+            { "subject": { "km": "គណិតវិទ្យា", "en": "Mathematics" }, "grade": "B" },
+            { "subject": { "km": "អក្សរសាស្ត្រខ្មែរ", "en": "Khmer literature" }, "grade": "B" }
+          ]
+        },
+        "enrollment": {
+          "institution": { "km": "វិទ្យាស្ថានសេតិក", "en": "SETEC Institute" },
+          "programme": { "km": "វិទ្យាសាស្ត្រកុំព្យូទ័រ", "en": "Computer Science" },
+          "year_of_study": 1,
+          "status": "deferred",
+          "academic_year": "2026-2027"
+        }
+      },
+      "failures": {}
+    }
+  ],
+  "committee": [
+    {
+      "email": "reviewer@scholarlink.test",
+      "name": { "km": "សុខ ចាន់ណា", "en": "Sok Channa" },
+      "role": "reviewer",
+      "password": "Review-2026!"
+    },
+    {
+      "email": "chair@scholarlink.test",
+      "name": { "km": "ម៉ៅ វណ្ណា", "en": "Mao Vanna" },
+      "role": "chair",
+      "password": "Chair-2026!"
+    }
+  ]
+}

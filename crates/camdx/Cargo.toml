@@ -9,6 +9,19 @@ publish.workspace = true
 
 [dependencies]
 domain.workspace = true
+shared.workspace = true
+async-trait.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tracing.workspace = true
+uuid = { workspace = true, features = ["v7"] }
+
+[dev-dependencies]
+domain = { workspace = true, features = ["fixtures"] }
+tokio.workspace = true
 
 [lints]
 workspace = true

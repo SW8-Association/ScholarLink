@@ -76,9 +76,57 @@ typed_id!(
     AccessLogId
 );
 
+/// A national ID number. PII: `Debug` and `Display` show only the last four
+/// characters, so it cannot leak into logs by accident. Use [`PersonalId::expose`]
+/// only where the raw value is needed (a CamDX request, a database lookup).
+#[derive(Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct PersonalId(String);
+
+impl PersonalId {
+    pub fn new(raw: impl Into<String>) -> Self {
+        Self(raw.into())
+    }
+
+    /// The raw value. Never log it.
+    pub fn expose(&self) -> &str {
+        &self.0
+    }
+
+    /// `•••• 4512`: safe to show to the committee and to log.
+    pub fn masked(&self) -> String {
+        let chars: Vec<char> = self.0.chars().collect();
+        let tail: String = chars[chars.len().saturating_sub(4)..].iter().collect();
+        format!("•••• {tail}")
+    }
+}
+
+impl fmt::Debug for PersonalId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "PersonalId({})", self.masked())
+    }
+}
+
+impl fmt::Display for PersonalId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.masked())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn personal_id_is_masked_in_debug_and_display() {
+        let id = PersonalId::new("110245123");
+        assert_eq!(id.masked(), "•••• 5123");
+        assert_eq!(format!("{id}"), "•••• 5123");
+        assert_eq!(format!("{id:?}"), "PersonalId(•••• 5123)");
+        assert_eq!(id.expose(), "110245123");
+        assert_eq!(PersonalId::new("12").masked(), "•••• 12");
+        assert_eq!(serde_json::to_string(&id).unwrap(), "\"110245123\"");
+    }
 
     #[test]
     fn ids_round_trip_through_strings_and_json() {
